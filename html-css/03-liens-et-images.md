@@ -16,7 +16,7 @@ Prérequis : chapitres 01 et 02
 
 ## 1. Le point de départ
 
-Ce qui fait le web, c'est la navigation d'une page à l'autre. Un site de recettes a au moins deux pages : l'accueil et une page de contact. Pour les relier, et pour illustrer une recette, il te faut des liens et des images.
+Un site web est rarement une page isolée : on passe d'une page à l'autre, vers un autre site, ou vers une section de la même page. Un site de plusieurs pages permet de traiter un sujet par page, ce qui est généralement un avantage pour le référencement. Pour construire la navigation de ton site de recettes, tu vas relier plusieurs pages entre elles.
 
 Prépare ton projet : dans `recipes/`, crée un dossier `images/` et une seconde page `contact.html` (copie le squelette de `index.html` et change le titre et le contenu).
 
@@ -52,10 +52,12 @@ Pour que le lien `#ingredients` fonctionne, un élément de la page doit porter 
 ### Ouvrir dans un nouvel onglet
 
 ```html
-<a href="https://github.com" target="_blank" rel="noopener">Mon GitHub</a>
+<a href="https://github.com" target="_blank" rel="noopener">Mon GitHub (s'ouvre dans un nouvel onglet)</a>
 ```
 
-`target="_blank"` ouvre le lien dans un nouvel onglet. On ajoute `rel="noopener"` par précaution de sécurité. À utiliser avec modération : c'est au visiteur de décider s'il veut quitter la page.
+`target="_blank"` ouvre le lien dans un nouvel onglet. On y ajoute `rel="noopener"` pour des raisons de sécurité : les navigateurs récents l'appliquent déjà par défaut, mais l'attribut protège aussi les plus anciens.
+
+À utiliser avec modération : un nouvel onglet peut désorienter, notamment les personnes qui utilisent un lecteur d'écran. Réserve-le au cas où quitter la page ferait perdre quelque chose à l'utilisateur (un formulaire à moitié rempli, par exemple), et préviens dans le texte du lien : « Mon GitHub (s'ouvre dans un nouvel onglet) ».
 
 ### Écrire un texte de lien explicite
 

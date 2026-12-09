@@ -8,6 +8,7 @@ Prérequis : savoir créer un dossier et un fichier texte sur ton ordinateur
 À la fin de ce chapitre, tu sais :
 
 - expliquer à quoi servent le HTML et le navigateur ;
+- expliquer ce que signifie HTML et ce qu'est une balise ;
 - préparer un dossier de projet et un éditeur de code ;
 - écrire et ouvrir une première page HTML ;
 - décrire les parties d'un document HTML (doctype, `html`, `head`, `body`) ;
@@ -29,7 +30,31 @@ Référence : [Syntaxe de base du HTML](https://developer.mozilla.org/fr/docs/Le
 
 ---
 
-## 2. Préparer le projet
+## 2. Le HTML en bref
+
+Le HTML est un langage qui permet de structurer une page d'un site web. L'acronyme HTML est tiré de l'anglais et veut dire *HyperText Markup Language*. Cela signifie en français « langage de balisage d'hypertexte ».
+
+- Un hypertexte est un texte qui contient des liens vers d'autres textes. C'est ce qui permet de passer d'une page à une autre.
+- Un langage de balisage ne sert pas à faire des calculs : il sert à marquer un contenu avec des balises, qui disent ce que chaque morceau représente (un titre, un paragraphe, une image).
+
+### Un peu d'histoire
+
+- 1990 et 1991 : Tim Berners-Lee imagine l'hypertexte pour le web, puis en fait un langage de balisage, inspiré du SGML, un langage plus ancien.
+- 1995 : HTML 2.0, première version définie officiellement par l'IETF, un organisme qui standardise les protocoles d'Internet.
+- 1997 et 1999 : le W3C, fondé en 1994, publie HTML 3.2, puis HTML 4.0.
+- 2004 : le WHATWG est créé, après que le W3C a failli abandonner HTML au profit du XHTML.
+- 2014 : le standard HTML5 est publié. Le « 5 » désigne surtout un ensemble de technologies modernes du web.
+- Aujourd'hui : le HTML évolue en continu, sans numéro de version. La référence s'appelle le HTML Living Standard.
+
+Cette histoire t'aidera à comprendre pourquoi certains tutoriels anciens parlent de HTML 4 ou de XHTML : ils décrivent un état du langage qui a changé.
+
+### Un langage de balises
+
+Un contenu HTML est du texte entouré de balises. Une balise s'écrit entre chevrons : `<p>` ouvre un paragraphe, `</p>` le ferme. Les balises ne sont pas affichées : elles donnent une signification au texte qu'elles entourent.
+
+---
+
+## 3. Préparer le projet
 
 Il te faut un navigateur récent et un éditeur de code (VS Code est un choix courant). Un éditeur de code colore la syntaxe et indente automatiquement, ce qu'un traitement de texte ne fait pas.
 
@@ -43,7 +68,7 @@ Pour voir ta page, tu peux double-cliquer sur le fichier, ce qui l'ouvre dans le
 
 ---
 
-## 3. Ta première page
+## 4. Ta première page
 
 Tape le code suivant dans `index.html`. Tape-le au lieu de le copier-coller : tu retiens mieux, et tu rencontres tes premières fautes de frappe en conditions réelles.
 
@@ -66,17 +91,9 @@ Enregistre, ouvre la page : tu vois un titre et un paragraphe. L'onglet du navig
 
 ---
 
-## 4. Lire un document HTML
+## 5. Lire un document HTML
 
-| Ligne | Rôle |
-|---|---|
-| `<!DOCTYPE html>` | indique au navigateur que le document est en HTML moderne |
-| `<html lang="fr">` | élément racine ; `lang` donne la langue (utile aux lecteurs d'écran et aux moteurs de recherche) |
-| `<head>` | informations sur la page, non affichées dans la page |
-| `<meta charset="utf-8">` | encodage des caractères, indispensable pour afficher les accents |
-| `<meta name="viewport" ...>` | demande au mobile d'afficher la page à sa vraie largeur (voir le chapitre 12) |
-| `<title>` | titre de l'onglet et des résultats de recherche |
-| `<body>` | tout ce qui est affiché dans la page |
+Avant de lire le code de ta première page, voici le vocabulaire de base : balise, élément, attribut.
 
 ### Éléments, balises, attributs
 
@@ -88,6 +105,18 @@ Enregistre, ouvre la page : tu vois un titre et un paragraphe. L'onglet du navig
 - `href="contact.html"` est un attribut : il apporte une information supplémentaire à la balise ouvrante (le nom, puis `=`, puis la valeur entre guillemets).
 
 Certains éléments n'ont pas de contenu et pas de balise fermante, comme `<meta>`, `<img>` ou `<br>`. On parle d'éléments vides, ou de balises orphelines.
+
+### Les parties d'un document
+
+| Ligne | Rôle |
+|---|---|
+| `<!DOCTYPE html>` | indique au navigateur que le document est en HTML moderne |
+| `<html lang="fr">` | élément racine ; `lang` donne la langue (utile aux lecteurs d'écran et aux moteurs de recherche) |
+| `<head>` | informations sur la page, non affichées dans la page |
+| `<meta charset="utf-8">` | encodage des caractères, indispensable pour afficher les accents |
+| `<meta name="viewport" ...>` | demande au mobile d'afficher la page à sa vraie largeur (voir le chapitre 12) |
+| `<title>` | titre de l'onglet et des résultats de recherche |
+| `<body>` | tout ce qui est affiché dans la page |
 
 ### Imbrication et indentation
 
@@ -109,7 +138,7 @@ Références : [élément vide](https://developer.mozilla.org/fr/docs/Glossary/V
 
 ---
 
-## 5. Les outils de développement
+## 6. Les outils de développement
 
 Tous les navigateurs intègrent des outils pour examiner une page. Ouvre-les avec la touche `F12`, ou par clic droit sur un élément puis « Inspecter ».
 
