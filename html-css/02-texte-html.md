@@ -35,7 +35,7 @@ Il existe six niveaux, de `<h1>` (le plus important) à `<h6>` :
 <h2>Gaufres</h2>
 ```
 
-Les titres forment un plan, comme dans un document : un `<h2>` est une partie du `<h1>`, un `<h3>` une sous-partie d'un `<h2>`. Deux règles à respecter :
+Les titres forment le plan de la page, comme la table des matières d'un livre : le `<h1>` donne le sujet de la page, les `<h2>` annoncent ses grandes sections, et chaque `<h3>` annonce une subdivision de la section d'un `<h2>`. Deux règles à respecter :
 
 - un seul `<h1>` par page en général : le titre de la page ;
 - ne saute pas de niveau (pas de `<h4>` directement sous un `<h2>`).
@@ -95,7 +95,7 @@ Référence : [élément `<strong>`](https://developer.mozilla.org/fr/docs/Web/H
 </ol>
 ```
 
-- `<ul>` est une liste non ordonnée, `<ol>` une liste ordonnée ;
+- `<ul>` est une liste non ordonnée (non numérotée), `<ol>` une liste ordonnée (numérotée) ;
 - chaque entrée est un `<li>`, directement dans le `<ul>` ou le `<ol>`.
 
 On peut imbriquer une liste dans un `<li>` :
@@ -118,7 +118,9 @@ Référence : [élément `<ul>`](https://developer.mozilla.org/fr/docs/Web/HTML/
 
 ## 6. Afficher `<`, `>` et `&`
 
-Ces caractères ont un rôle dans le code HTML. Pour les afficher dans le texte, on écrit une entité :
+Ces caractères ont un rôle dans le code HTML : les chevrons `<` et `>` servent aux balises et l'esperluette `&` sert à introduire une entité. Si tu les tapes tels quels dans ton texte, le navigateur les interprète comme du code au lieu de les afficher.
+
+Une entité (ou référence de caractère) est une suite de caractères qui représente un autre caractère : elle commence par `&` et finit par `;`. Le navigateur la remplace, à l'affichage, par le caractère qu'elle désigne. Pour afficher `<`, `>` et `&` dans le texte, on écrit donc leur entité :
 
 | Pour afficher | Écris |
 |---|---|
@@ -129,6 +131,8 @@ Ces caractères ont un rôle dans le code HTML. Pour les afficher dans le texte,
 ```html
 <p>Pour un paragraphe, on écrit &lt;p&gt; avant le texte.</p>
 ```
+
+> Remarque : les caractères accentués, le symbole € ou © n'ont pas besoin d'entité : tu peux les écrire directement, à condition que ta page déclare l'encodage UTF-8 (chapitre 01).
 
 ---
 
