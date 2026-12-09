@@ -1,6 +1,6 @@
-# Jour 01 - Première page HTML
+# Jour 01 : première page HTML
 
-⏱ **Durée estimée : une demi-journée**
+Durée estimée : une demi-journée
 
 ## Objectifs
 
@@ -9,31 +9,38 @@
 - Écrire la structure de base d'un document
 - Utiliser les balises de texte et de listes
 
-> 🚀 Aujourd'hui, on pose la première pierre du projet *Ma Vitrine*.
+Aujourd'hui, tu démarres le projet Ma Vitrine.
+
+## Dans le cours
+
+Pour revoir ou approfondir les notions de la journée, consulte les chapitres du cours :
+
+- chapitre 01 : [Démarrer](../../01-demarrer.md)
+- chapitre 02 : [Le texte en HTML](../../02-texte-html.md)
 
 ---
 
-## 1.1 - À quoi sert le HTML ?
+## 1.1 À quoi sert le HTML ?
 
-**HTML** (HyperText Markup Language) décrit la **structure et le contenu** d'une page : titres, paragraphes, liens, images, sections. Il ne s'occupe pas de l'apparence (couleurs, mise en page) - c'est le rôle du CSS, qu'on verra au jour 3.
+Le HTML (HyperText Markup Language) décrit la structure et le contenu d'une page : titres, paragraphes, liens, images, sections. Il ne s'occupe pas de l'apparence (couleurs, mise en page). C'est le rôle du CSS, que tu verras au jour 3.
 
-Le HTML fonctionne avec des **balises** entre chevrons : `<p>`, `<h1>`, etc.
-
----
-
-## 1.2 - Mettre en place le projet
-
-Crée un dossier `ma-vitrine/` et, à l'intérieur, un fichier `index.html`.
-
-> 💡 `index.html` est le nom conventionnel de la page d'accueil d'un site : le navigateur l'ouvre par défaut.
-
-Ouvre le dossier dans VS Code. Si tu as installé **Live Server**, tu pourras faire un clic droit sur `index.html` → « Open with Live Server ».
+Le HTML fonctionne avec des balises entre chevrons : `<p>`, `<h1>`, etc.
 
 ---
 
-## 1.3 - La structure de base
+## 1.2 Mettre en place le projet
 
-Tout document HTML suit ce squelette. Tape-le (ne le copie-colle pas, c'est plus formateur) :
+Crée un dossier `my-showcase/` et, à l'intérieur, un fichier `index.html`.
+
+> Remarque : `index.html` est le nom conventionnel de la page d'accueil d'un site. Le navigateur l'ouvre par défaut.
+
+Ouvre le dossier dans VS Code. Si tu as installé Live Server, fais un clic droit sur `index.html`, puis « Open with Live Server ».
+
+---
+
+## 1.3 La structure de base
+
+Tout document HTML suit ce squelette. Tape-le au lieu de le copier-coller : c'est plus formateur.
 
 ```html
 <!DOCTYPE html>
@@ -56,28 +63,28 @@ Tout document HTML suit ce squelette. Tape-le (ne le copie-colle pas, c'est plus
 |---|---|
 | `<!DOCTYPE html>` | Indique que c'est du HTML5 |
 | `<html lang="fr">` | Racine du document, langue française |
-| `<meta charset="utf-8">` | Encodage (gère les accents) |
+| `<meta charset="utf-8">` | Encodage des caractères (gère les accents) |
 | `<meta name="viewport">` | Affichage correct sur mobile |
 | `<title>` | Titre affiché dans l'onglet du navigateur |
-| `<head>` | Informations sur la page (pas visibles) |
+| `<head>` | Informations sur la page (non visibles) |
 | `<body>` | Contenu visible de la page |
 
 Ouvre la page : tu dois voir « Bonjour » et « Ma première page web. ».
 
 ---
 
-## 1.4 - Balises paires et orphelines
+## 1.4 Balises paires et balises orphelines
 
-- **Balises paires** : une ouverture et une fermeture. `<p>Texte</p>`
-- **Balises orphelines** : pas de fermeture. `<br>`, `<img>`, `<meta>`
+- Balises paires : une ouverture et une fermeture, par exemple `<p>Texte</p>`.
+- Balises orphelines (on parle aussi d'éléments vides) : pas de fermeture, par exemple `<br>`, `<img>`, `<meta>`.
 
 ---
 
-## 1.5 - Organiser le texte
+## 1.5 Organiser le texte
 
 ### Titres
 
-Six niveaux, de `<h1>` (le plus important) à `<h6>` :
+Il existe six niveaux, de `<h1>` (le plus important) à `<h6>` :
 
 ```html
 <h1>Titre principal</h1>
@@ -85,7 +92,7 @@ Six niveaux, de `<h1>` (le plus important) à `<h6>` :
 <h3>Sous-sous-titre</h3>
 ```
 
-> ⚠️ **Un seul `<h1>` par page** en général : c'est le titre principal. Les autres niveaux structurent le reste de façon hiérarchique.
+> Attention : on utilise en général un seul `<h1>` par page, pour le titre principal. Les autres niveaux structurent le reste de façon hiérarchique, sans sauter de niveau.
 
 ### Paragraphes et retour à la ligne
 
@@ -123,42 +130,47 @@ Six niveaux, de `<h1>` (le plus important) à `<h6>` :
 
 ## Tâches du jour
 
-> On démarre *Ma Vitrine*. Vérifie le résultat dans le navigateur à chaque étape.
+Vérifie le résultat dans le navigateur à chaque étape.
 
-### Tâche 1.1 - Structure
+### Tâche 1.1 : structure
 
-Crée `ma-vitrine/index.html` avec la structure de base du 1.3. Mets ton nom (ou celui de ton site) dans le `<title>`.
+Crée `my-showcase/index.html` avec la structure de base du 1.3. Mets ton nom (ou celui de ton site) dans le `<title>`.
 
-### Tâche 1.2 - Titre et présentation
+### Tâche 1.2 : titre et présentation
 
 Dans le `<body>`, remplace le contenu par :
-- un `<h1>` avec ton nom ou le nom du site ;
-- un `<p>` d'une phrase qui te présente (« Développeur·se web en formation », par exemple).
 
-### Tâche 1.3 - Une petite section « À propos »
+- un `<h1>` avec ton nom ou le nom du site ;
+- un `<p>` d'une phrase qui te présente (par exemple « En formation de développement web »).
+
+### Tâche 1.3 : une petite section « À propos »
 
 Ajoute sous le paragraphe :
+
 - un `<h2>` « À propos » ;
 - deux `<p>` qui te décrivent (parcours, ce que tu aimes...).
 
-### Tâche 1.4 - Une liste
+### Tâche 1.4 : une liste
 
 Ajoute :
+
 - un `<h2>` « Ce que j'apprends » ;
 - une liste à puces (`<ul>`) d'au moins 3 éléments (HTML, CSS...).
 
-### ⚡ Pour aller plus loin
+Demain, tu réorganiseras cette page avec une vraie structure (en-tête, section d'accroche, sections de contenu).
 
-Ajoute une **liste numérotée** « Mes objectifs » avec 3 étapes, et utilise `<strong>` pour mettre un mot en valeur dans un de tes paragraphes.
+### Pour aller plus loin
+
+Ajoute une liste numérotée « Mes objectifs » avec 3 étapes, et utilise `<strong>` pour mettre un mot en valeur dans un de tes paragraphes.
 
 ---
 
 ## Livrable
 
-- [ ] `ma-vitrine/index.html` existe et s'ouvre dans le navigateur
+- [ ] `my-showcase/index.html` existe et s'ouvre dans le navigateur
 - [ ] La structure de base est correcte (`head`, `body`, métadonnées)
 - [ ] La page a un `<h1>`, des `<h2>`, des paragraphes
 - [ ] Au moins une liste (`<ul>` ou `<ol>`) est présente
 - [ ] Le titre de l'onglet affiche le nom de mon site
 
-➡️ **Demain (Jour 02)** : ajouter des liens, des images, une vraie structure sémantique et un formulaire de contact.
+Prochain jour : [Jour 02](./jour-02.md), avec les liens, les images, la structure sémantique et le formulaire de contact.

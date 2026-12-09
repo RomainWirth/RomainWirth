@@ -1,0 +1,210 @@
+# 02. Le texte en HTML
+
+Durée estimée : 45 minutes
+Prérequis : chapitre 01 (une page HTML qui s'ouvre dans le navigateur)
+
+## Objectifs
+
+À la fin de ce chapitre, tu sais :
+
+- structurer un texte avec des titres de niveaux différents ;
+- écrire des paragraphes et savoir quand utiliser un retour à la ligne ;
+- mettre un mot en valeur avec `strong` et `em` en comprenant la différence ;
+- écrire des listes à puces, numérotées et imbriquées ;
+- afficher des caractères spéciaux comme `<` et `&`.
+
+---
+
+## 1. Le point de départ
+
+Dans le chapitre 01, ta page contenait un titre et un paragraphe. Une vraie page a du contenu plus riche : une recette, par exemple, avec un titre, des ingrédients et des étapes. Le HTML ne se contente pas d'afficher du texte : il dit ce que représente chaque morceau de texte (un titre, un paragraphe, un élément de liste). Cette information profite aux lecteurs d'écran, aux moteurs de recherche et au CSS.
+
+Ouvre ton `recipes/index.html` et remplace le contenu du `<body>` à mesure que tu avances.
+
+---
+
+## 2. Les titres
+
+Il existe six niveaux, de `<h1>` (le plus important) à `<h6>` :
+
+```html
+<h1>Recettes simples</h1>
+<h2>Crêpes</h2>
+<h3>Ingrédients</h3>
+<h3>Préparation</h3>
+<h2>Gaufres</h2>
+```
+
+Les titres forment un plan, comme dans un document : un `<h2>` est une partie du `<h1>`, un `<h3>` une sous-partie d'un `<h2>`. Deux règles à respecter :
+
+- un seul `<h1>` par page en général : le titre de la page ;
+- ne saute pas de niveau (pas de `<h4>` directement sous un `<h2>`).
+
+> Remarque : n'utilise jamais un titre pour obtenir « du gros texte ». La taille du texte se règle avec le CSS. Un titre sert à structurer.
+
+Référence : [éléments `<h1>` à `<h6>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/Heading_Elements).
+
+---
+
+## 3. Paragraphes et retours à la ligne
+
+```html
+<p>Mélange la farine et les œufs.</p>
+<p>Ajoute le lait petit à petit.<br>Remue jusqu'à obtenir une pâte lisse.</p>
+```
+
+- `<p>` crée un paragraphe : le navigateur laisse un espace avant et après.
+- `<br>` force un retour à la ligne dans un paragraphe. C'est un élément vide.
+
+Le navigateur condense les espaces et les retours à la ligne du fichier : taper cinq espaces ou trois lignes vides dans ton code ne change rien à l'affichage. Pour écarter des blocs de texte, on utilise le CSS, pas des `<br>` répétés. Réserve `<br>` aux cas où le retour à la ligne fait partie du contenu (une adresse, un poème).
+
+Référence : [élément `<p>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/p) et [élément `<br>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/br).
+
+---
+
+## 4. Mettre en valeur du texte
+
+```html
+<p>Laisse reposer <strong>au moins une heure</strong> : la pâte sera <em>plus souple</em>.</p>
+```
+
+- `<strong>` marque une importance forte (affiché en gras par défaut) ;
+- `<em>` marque une emphase, comme un mot que l'on appuie à l'oral (affiché en italique par défaut).
+
+Ces balises disent le sens, pas l'apparence. Si tu veux seulement mettre un mot en gras ou en italique pour le style, utilise le CSS (chapitre 07).
+
+Référence : [élément `<strong>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/strong) et [élément `<em>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/em).
+
+---
+
+## 5. Les listes
+
+```html
+<!-- Liste à puces : l'ordre n'a pas d'importance -->
+<ul>
+  <li>250 g de farine</li>
+  <li>3 œufs</li>
+  <li>50 cl de lait</li>
+</ul>
+
+<!-- Liste numérotée : l'ordre compte -->
+<ol>
+  <li>Mélanger les ingrédients secs.</li>
+  <li>Ajouter le lait.</li>
+  <li>Laisser reposer.</li>
+</ol>
+```
+
+- `<ul>` est une liste non ordonnée, `<ol>` une liste ordonnée ;
+- chaque entrée est un `<li>`, directement dans le `<ul>` ou le `<ol>`.
+
+On peut imbriquer une liste dans un `<li>` :
+
+```html
+<ul>
+  <li>Garniture sucrée
+    <ul>
+      <li>Confiture</li>
+      <li>Sucre</li>
+    </ul>
+  </li>
+  <li>Garniture salée</li>
+</ul>
+```
+
+Référence : [élément `<ul>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/ul) et [élément `<ol>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/ol).
+
+---
+
+## 6. Afficher `<`, `>` et `&`
+
+Ces caractères ont un rôle dans le code HTML. Pour les afficher dans le texte, on écrit une entité :
+
+| Pour afficher | Écris |
+|---|---|
+| `<` | `&lt;` |
+| `>` | `&gt;` |
+| `&` | `&amp;` |
+
+```html
+<p>Pour un paragraphe, on écrit &lt;p&gt; avant le texte.</p>
+```
+
+---
+
+## À toi de jouer
+
+Les solutions sont dans le fichier [corrigés du chapitre 02](./corriges/02-texte-html.md) : essaie d'abord sans.
+
+### Exercice 1 : écrire une recette
+
+Dans `recipes/index.html`, écris la recette de ton choix : un `<h1>` pour le site, un `<h2>` pour le nom de la recette, un `<h3>` « Ingrédients » suivi d'une liste à puces, un `<h3>` « Préparation » suivi d'une liste numérotée, et un paragraphe de conseil avec un mot en `<strong>`.
+
+Critère : le plan des titres est `h1`, `h2`, `h3`, `h3` sans saut de niveau, et les deux types de liste sont utilisés à bon escient.
+
+### Exercice 2 : choisir la bonne balise
+
+Pour chaque cas, indique la balise adaptée parmi `strong`, `em`, `br`, `ul`, `ol` : (a) les étapes à suivre dans l'ordre, (b) un mot à appuyer à l'oral, (c) un avertissement essentiel (« Attention, ne laisse pas la poêle sans surveillance »), (d) une liste de courses sans ordre particulier.
+
+Critère : quatre réponses avec une justification d'une phrase.
+
+### Exercice 3 : corriger la structure
+
+Ce code contient trois problèmes de structure. Trouve-les et corrige-les.
+
+```html
+<h1>Mes desserts</h1>
+<h4>Tarte aux pommes</h4>
+<ul>
+  <li>Pommes</li>
+  <p>Sucre</p>
+</ul>
+<h1>Gâteau au chocolat</h1>
+```
+
+Critère : tu as identifié le saut de niveau, l'élément mal placé dans la liste, et le second `h1`.
+
+### Exercice 4 : afficher du code
+
+Écris un paragraphe qui affiche exactement ce texte à l'écran : `Utilise <h1> & <p> pour structurer.`
+
+Critère : le texte s'affiche tel quel, sans que le navigateur interprète `<h1>` comme une balise.
+
+---
+
+## Erreurs fréquentes
+
+| Symptôme | Cause probable | Vérification |
+|---|---|---|
+| Le texte tapé sur plusieurs lignes s'affiche sur une seule | le navigateur condense les retours à la ligne | utilise des `<p>` séparés ou un `<br>` si le retour fait partie du contenu |
+| Les puces ne s'affichent pas ou le texte est décalé | `<li>` placé hors d'un `<ul>` ou `<ol>` | vérifie que chaque `<li>` est enfant direct de la liste |
+| Un titre est trop gros ou trop petit | le niveau de titre a été choisi pour sa taille | garde le niveau logique, règle la taille avec le CSS |
+| Le texte disparaît après un `<` | `<` interprété comme début de balise | écris `&lt;` |
+
+---
+
+## Récapitulatif et auto-évaluation
+
+À retenir :
+
+- les titres forment un plan (`h1` à `h6`) : un seul `h1`, pas de saut de niveau ;
+- `<p>` crée un paragraphe, `<br>` un retour à la ligne (usage rare) ;
+- `<strong>` et `<em>` disent le sens, pas l'apparence ;
+- `<ul>` pour une liste sans ordre, `<ol>` pour une liste ordonnée, `<li>` pour chaque entrée ;
+- `&lt;`, `&gt;` et `&amp;` affichent les caractères que le HTML utilise.
+
+Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
+
+1. Pourquoi ne choisit-on pas un titre pour sa taille ?
+2. Quelle différence entre `<strong>` et `<em>` ?
+3. Quand utilise-t-on `<ol>` plutôt que `<ul>` ?
+4. Pourquoi cinq espaces consécutifs dans le code n'ont-ils aucun effet à l'écran ?
+5. Comment afficher le caractère `<` dans un paragraphe ?
+
+---
+
+## Dans les kits
+
+Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-01.md) (jour 1) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-01.md) (jour 1).
+
+Chapitre suivant : 03, les liens et les images.

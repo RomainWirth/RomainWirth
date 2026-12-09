@@ -1,6 +1,6 @@
-# Jour 04 - Box model & mise en page
+# Jour 04 : box model et mise en page
 
-⏱ **Durée estimée : une journée**
+Durée estimée : une journée
 
 ## Objectifs
 
@@ -9,33 +9,46 @@
 - Décorer les éléments (bordures, coins arrondis, ombres)
 - Organiser la page avec Flexbox
 
-> 🧱 Le jour le plus important pour un rendu pro. Prends ton temps.
+Ce chapitre est le plus dense du kit : prends ton temps.
+
+## Dans le cours
+
+Pour revoir ou approfondir les notions de la journée, consulte les chapitres du cours :
+
+- chapitre 09 : [Le box model](../../09-box-model.md)
+- chapitre 10 : [Flexbox](../../10-flexbox.md)
+- chapitre 11 : [CSS Grid](../../11-css-grid.md) (bonus, pour aller plus loin)
 
 ---
 
-## 4.1 - Le box model
+## 4.1 Le box model
 
-Chaque élément HTML est une **boîte** composée de 4 couches, de l'intérieur vers l'extérieur :
+Chaque élément HTML est une boîte composée de 4 couches, de l'intérieur vers l'extérieur :
 
-```
-┌─────────────────────────────┐  ← marge (margin)
-│  ┌───────────────────────┐  │  ← bordure (border)
-│  │  ┌─────────────────┐  │  │  ← espacement interne (padding)
-│  │  │    contenu      │  │  │
-│  │  └─────────────────┘  │  │
-│  └───────────────────────┘  │
-└─────────────────────────────┘
+```text
++-----------------------------------------+
+|  marge (margin)                         |
+|  +-----------------------------------+  |
+|  |  bordure (border)                 |  |
+|  |  +-----------------------------+  |  |
+|  |  |  padding                    |  |  |
+|  |  |  +-----------------------+  |  |  |
+|  |  |  |        contenu        |  |  |  |
+|  |  |  +-----------------------+  |  |  |
+|  |  +-----------------------------+  |  |
+|  +-----------------------------------+  |
++-----------------------------------------+
 ```
 
 | Couche | Propriété | Rôle |
 |---|---|---|
 | Contenu | `width`, `height` | Le texte, l'image... |
-| Padding | `padding` | Espace **intérieur**, entre le contenu et la bordure |
+| Padding | `padding` | Espace intérieur, entre le contenu et la bordure |
 | Bordure | `border` | Le trait autour |
-| Marge | `margin` | Espace **extérieur**, entre cette boîte et les autres |
+| Marge | `margin` | Espace extérieur, entre cette boîte et les autres |
 
 ```css
-.carte {
+.card {
   padding: 1rem;      /* espace intérieur sur les 4 côtés */
   border: 1px solid #ddd;
   margin: 1rem;       /* espace extérieur sur les 4 côtés */
@@ -44,28 +57,40 @@ Chaque élément HTML est une **boîte** composée de 4 couches, de l'intérieur
 
 On peut cibler un seul côté : `padding-top`, `margin-bottom`, etc.
 
+> Astuce : clic droit sur un élément de ta page, puis « Inspecter » (ou touche `F12`). Le panneau des styles affiche un schéma du box model de l'élément avec les valeurs de contenu, padding, bordure et marge. Tu peux y modifier les valeurs pour tester.
+
 ---
 
-## 4.2 - L'astuce `box-sizing`
+## 4.2 `box-sizing` : comment la largeur est calculée
 
-Par défaut, `padding` et `border` s'**ajoutent** à la largeur, ce qui complique les calculs. Cette règle, à mettre tout en haut du CSS, règle le problème une fois pour toutes :
+Par défaut (`box-sizing: content-box`), `width` mesure seulement le contenu : le padding et la bordure s'ajoutent. Prenons cette boîte :
+
+```css
+.box {
+  width: 300px;
+  padding: 16px;
+  border: 1px solid #ddd;
+}
+```
+
+Elle occupe en réalité 300 + 16 + 16 + 1 + 1 = 334 px de large, ce qui complique les calculs de mise en page.
+
+Avec `box-sizing: border-box`, `width` inclut le padding et la bordure : la boîte occupe bien 300 px. On applique cette règle à tous les éléments, tout en haut du CSS :
 
 ```css
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 ```
 
-> 💡 `border-box` fait que `width` inclut le padding et la bordure : bien plus intuitif. C'est une règle de départ standard sur presque tous les sites.
+> Remarque : c'est une règle de départ standard sur presque tous les sites. Pas besoin d'y ajouter une remise à zéro des marges : les marges par défaut du navigateur (sur les titres, les paragraphes) sont utiles, tu les ajustes au cas par cas.
 
 ---
 
-## 4.3 - Décorer les boîtes
+## 4.3 Décorer les boîtes
 
 ```css
-.carte {
+.card {
   background-color: white;
   padding: 1.5rem;
   border-radius: 12px;                        /* coins arrondis */
@@ -78,35 +103,25 @@ Par défaut, `padding` et `border` s'**ajoutent** à la largeur, ce qui compliqu
 
 ---
 
-## 4.4 - Centrer et limiter la largeur du contenu
+## 4.4 Centrer et limiter la largeur du contenu
 
-Sur grand écran, un contenu pleine largeur est illisible. On limite la largeur et on centre :
+Sur grand écran, un contenu pleine largeur est difficile à lire. On limite la largeur et on centre :
 
 ```css
 main {
   max-width: 960px;
-  margin: 0 auto;   /* 0 en haut/bas, auto à gauche/droite = centré */
+  margin: 0 auto;   /* 0 en haut et en bas, auto à gauche et à droite : centré */
   padding: 1rem;
 }
 ```
 
-> 💡 `margin: 0 auto` est **la** technique pour centrer horizontalement un bloc de largeur limitée.
+> Remarque : `margin: 0 auto` est la technique pour centrer horizontalement un bloc de largeur limitée. On utilise `max-width` plutôt que `width` : sur un écran plus étroit que 960 px, le bloc se réduit au lieu de déborder.
 
 ---
 
-## 4.5 - Flexbox : aligner des éléments
+## 4.5 Flexbox : aligner des éléments
 
-Flexbox aligne des éléments sur une ligne (ou une colonne) facilement. On l'active avec `display: flex` sur le **conteneur** ; ses enfants directs deviennent des éléments flexibles.
-
-### Aligner la navigation
-
-```css
-nav {
-  display: flex;
-  gap: 1.5rem;               /* espace entre les liens */
-  justify-content: center;   /* alignement horizontal */
-}
-```
+Flexbox aligne des éléments sur une ligne (ou une colonne). On l'active avec `display: flex` sur le conteneur ; ses enfants directs deviennent des éléments flexibles.
 
 ### Répartir l'en-tête (titre à gauche, menu à droite)
 
@@ -116,6 +131,11 @@ header {
   justify-content: space-between;  /* écarte les éléments aux extrémités */
   align-items: center;             /* centre verticalement */
   padding: 1rem 2rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;                     /* espace entre les liens */
 }
 ```
 
@@ -132,53 +152,72 @@ Propriétés Flexbox les plus utiles (sur le conteneur) :
 
 ---
 
-## 4.6 - Une galerie de cartes en Flexbox
+## 4.6 Une galerie de cartes en Flexbox
+
+Les trois cartes doivent avoir un conteneur commun. Comme aucune balise sémantique ne convient pour simplement regrouper des cartes, on utilise un `<div>` :
+
+```html
+<section id="projects">
+  <h2>Projets</h2>
+  <div class="gallery">
+    <article class="card">...</article>
+    <article class="card">...</article>
+    <article class="card">...</article>
+  </div>
+</section>
+```
 
 ```css
-.galerie {
+.gallery {
   display: flex;
   flex-wrap: wrap;      /* les cartes passent à la ligne si besoin */
   gap: 1rem;
 }
 
-.carte {
-  flex: 1 1 250px;      /* base 250px, s'étirent pour remplir la ligne */
+.card {
+  flex: 1 1 250px;      /* peut grandir, peut rétrécir, largeur de départ 250px */
 }
 ```
+
+La valeur `flex: 1 1 250px` se lit : « chaque carte part d'une largeur de 250 px et s'étire pour remplir la ligne ».
 
 ---
 
 ## Tâches du jour
 
-### Tâche 4.1 - Réglages de départ
+### Tâche 4.1 : réglages de départ
 
-Ajoute la règle `* { box-sizing: border-box; margin: 0; padding: 0; }` en haut de ton CSS.
+Ajoute la règle `* { box-sizing: border-box; }` en haut de ton CSS. Inspecte une carte avec les outils de développement et repère les valeurs de padding et de bordure.
 
-### Tâche 4.2 - Centrer le contenu
+### Tâche 4.2 : centrer le contenu
 
-Limite `<main>` à `max-width` (ex : 960px) et centre-le avec `margin: 0 auto`.
+Limite `<main>` avec `max-width` (par exemple 960px) et centre-le avec `margin: 0 auto`.
 
-### Tâche 4.3 - Styliser les cartes
+### Tâche 4.3 : styliser les cartes
 
-Donne à `.carte` du `padding`, un `border-radius`, une `box-shadow` et une couleur de fond.
+Donne à `.card` du `padding`, un `border-radius`, une `box-shadow` et un fond blanc.
 
-### Tâche 4.4 - En-tête en Flexbox
+### Tâche 4.4 : en-tête en Flexbox
 
-Passe le `<header>` en `display: flex` avec le titre à gauche et la navigation à droite (`justify-content: space-between`, `align-items: center`).
+Passe le `<header>` en `display: flex` avec le titre à gauche et la navigation à droite (`justify-content: space-between`, `align-items: center`). Passe aussi `<nav>` en Flexbox avec un `gap` entre les liens.
 
-### Tâche 4.5 - Galerie en Flexbox
+### Tâche 4.5 : galerie en Flexbox
 
-Entoure tes 3 cartes de projets d'un conteneur `class="galerie"` et applique Flexbox pour les afficher côte à côte, avec passage à la ligne (`flex-wrap: wrap`).
+Entoure tes 3 cartes de projets d'un `<div class="gallery">` et applique Flexbox pour les afficher côte à côte, avec passage à la ligne (`flex-wrap: wrap`).
 
-### Tâche 4.6 - Espacer les sections
+### Tâche 4.6 : espacer les sections
 
-Ajoute du `padding` vertical (`padding: 2rem 0`) sur tes sections pour les aérer.
+Ajoute du `padding` vertical (`padding: 2rem 0`) sur tes `<section>` pour les aérer.
 
-### ⚡ Pour aller plus loin
+### Tâche 4.7 : section d'accroche
 
-Découvre **CSS Grid** pour la galerie : remplace le Flexbox de `.galerie` par
+Donne à `.hero` un `padding: 4rem 1rem` et centre son texte (`text-align: center`).
+
+### Pour aller plus loin
+
+Découvre CSS Grid pour la galerie : remplace le Flexbox de `.gallery` par
 `display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;`
-et compare le comportement.
+et compare le comportement. Le [chapitre 11](../../11-css-grid.md) détaille CSS Grid, avec un jeu pour s'entraîner.
 
 ---
 
@@ -189,6 +228,6 @@ et compare le comportement.
 - [ ] Les cartes ont padding, coins arrondis et ombre
 - [ ] L'en-tête est aligné avec Flexbox
 - [ ] La galerie affiche les cartes côte à côte et passe à la ligne
-- [ ] Les sections sont correctement espacées
+- [ ] Les sections sont correctement espacées, la section d'accroche est stylée
 
-➡️ **Demain (Jour 05)** : rendre le site adaptable au mobile, soigner l'accessibilité et le mettre en ligne.
+Prochain jour : [Jour 05](./jour-05.md), pour rendre le site adaptable au mobile, soigner l'accessibilité et le mettre en ligne.
