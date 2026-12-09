@@ -13,7 +13,7 @@
 
 I’m a freelance fullstack developer from France.
 
-I mainly work around React, Next.js, JavaScript/TypeScript, Java and Spring Boot, and I’m currently learning Go.
+I mainly work around React, Next.js, JavaScript/TypeScript, Java and Spring Boot, Go and I’m currently learning C#.
 
 This repository brings together my course notes, learning resources, technical references, and practice material across several areas of software development.
 
