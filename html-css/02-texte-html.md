@@ -17,23 +17,59 @@ Prérequis : chapitre 01 (une page HTML qui s'ouvre dans le navigateur)
 
 ## 1. Le point de départ
 
-Dans le chapitre 01, ta page contenait un titre et un paragraphe. Une vraie page a du contenu plus riche : une recette, par exemple, avec un titre, des ingrédients et des étapes. Le HTML ne se contente pas d'afficher du texte : il dit ce que représente chaque morceau de texte (un titre, un paragraphe, un élément de liste). Cette information profite aux lecteurs d'écran, aux moteurs de recherche et au CSS.
+Dans le chapitre 01, ta page ne contenait qu'un titre, « Hello World! ». Une vraie page a du contenu plus riche : une recette, par exemple, avec un titre, des ingrédients et des étapes. Le HTML ne se contente pas d'afficher du texte : il dit ce que représente chaque morceau de texte (un titre, un paragraphe, un élément de liste). Cette information profite aux lecteurs d'écran, aux moteurs de recherche et au CSS.
 
-Ouvre ton `recipes/index.html` et remplace le contenu du `<body>` à mesure que tu avances.
+À partir de ce chapitre, tu construis la page d'accueil d'un site de recettes. Dans `recipes/index.html`, pars de cette structure :
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recettes</title>
+  </head>
+  <body>
+    <h1>Mes recettes préférées</h1>
+    <p>Bienvenue sur mon site de cuisine.</p>
+  </body>
+</html>
+```
+
+Par rapport au chapitre 01, `lang="fr"` remplace `lang="en"` : l'attribut `lang` indique la langue du contenu, qui est maintenant du français. Le titre de l'onglet devient « Recettes ».
+
+Les exemples de ce chapitre se placent dans le `<body>` de cette page : remplace son contenu à mesure que tu avances. Ils ne répètent pas la structure complète.
 
 ---
 
 ## 2. Les titres
 
-Il existe six niveaux, de `<h1>` (le plus important) à `<h6>` :
+Il existe six niveaux de titres, de `<h1>` (le plus important) à `<h6>` (le moins important). Par défaut, le navigateur les affiche avec une taille décroissante :
 
 ```html
-<h1>Recettes simples</h1>
+<h1>Titre de niveau 1</h1>
+<h2>Titre de niveau 2</h2>
+<h3>Titre de niveau 3</h3>
+<h4>Titre de niveau 4</h4>
+<h5>Titre de niveau 5</h5>
+<h6>Titre de niveau 6</h6>
+```
+
+Tu obtiens six lignes de titre, de plus en plus petites : le `<h1>` est le plus grand, le `<h6>` le plus petit.
+
+Souvent, trois niveaux suffisent. Voici le plan d'une page de recettes :
+
+```html
+<h1>Mes recettes préférées</h1>
+<!-- première recette -->
 <h2>Crêpes</h2>
 <h3>Ingrédients</h3>
 <h3>Préparation</h3>
+<!-- deuxième recette -->
 <h2>Gaufres</h2>
 ```
+
+Tu obtiens cinq titres de tailles différentes, du plus grand (`<h1>`) au plus petit (`<h3>`). Les commentaires n'apparaissent pas dans la page.
 
 Les titres forment le plan de la page, comme la table des matières d'un livre : le `<h1>` donne le sujet de la page, les `<h2>` annoncent ses grandes sections, et chaque `<h3>` annonce une subdivision de la section d'un `<h2>`. Deux règles à respecter :
 
@@ -48,13 +84,21 @@ Référence : [éléments `<h1>` à `<h6>`](https://developer.mozilla.org/fr/doc
 
 ## 3. Paragraphes et retours à la ligne
 
+Un paragraphe s'écrit entre deux balises :
+
+- `<p>` ouvre le paragraphe ;
+- `</p>` le ferme.
+
+Le navigateur laisse un espace avant et après chaque paragraphe.
+
+Pour forcer un retour à la ligne à l'intérieur d'un paragraphe, on utilise la balise `<br>`. C'est un élément vide : il n'a ni contenu ni balise fermante.
+
 ```html
 <p>Mélange la farine et les œufs.</p>
 <p>Ajoute le lait petit à petit.<br>Remue jusqu'à obtenir une pâte lisse.</p>
 ```
 
-- `<p>` crée un paragraphe : le navigateur laisse un espace avant et après.
-- `<br>` force un retour à la ligne dans un paragraphe. C'est un élément vide.
+Tu obtiens deux paragraphes séparés par un espace. Le second est coupé en deux lignes par le `<br>`, sans espace supplémentaire entre elles.
 
 Le navigateur condense les espaces et les retours à la ligne du fichier : taper cinq espaces ou trois lignes vides dans ton code ne change rien à l'affichage. Pour écarter des blocs de texte, on utilise le CSS, pas des `<br>` répétés. Réserve `<br>` aux cas où le retour à la ligne fait partie du contenu (une adresse, un poème).
 
@@ -64,12 +108,16 @@ Référence : [élément `<p>`](https://developer.mozilla.org/fr/docs/Web/HTML/E
 
 ## 4. Mettre en valeur du texte
 
+Deux balises permettent de mettre des mots en valeur dans un texte, chacune avec un sens différent :
+
+- `<strong>` marque une importance forte (affiché en gras par défaut) ;
+- `<em>` marque une emphase, comme un mot que l'on appuie à l'oral (affiché en italique par défaut).
+
 ```html
 <p>Laisse reposer <strong>au moins une heure</strong> : la pâte sera <em>plus souple</em>.</p>
 ```
 
-- `<strong>` marque une importance forte (affiché en gras par défaut) ;
-- `<em>` marque une emphase, comme un mot que l'on appuie à l'oral (affiché en italique par défaut).
+Tu obtiens une phrase où « au moins une heure » est en gras et « plus souple » en italique.
 
 Ces balises disent le sens, pas l'apparence. Si tu veux seulement mettre un mot en gras ou en italique pour le style, utilise le CSS (chapitre 07).
 
@@ -78,6 +126,11 @@ Référence : [élément `<strong>`](https://developer.mozilla.org/fr/docs/Web/H
 ---
 
 ## 5. Les listes
+
+Il existe deux types de liste :
+
+- `<ul>` est une liste non ordonnée (non numérotée), `<ol>` une liste ordonnée (numérotée) ;
+- chaque entrée est un `<li>`, directement imbriquée dans le `<ul>` ou le `<ol>`.
 
 ```html
 <!-- Liste à puces : l'ordre n'a pas d'importance -->
@@ -95,8 +148,7 @@ Référence : [élément `<strong>`](https://developer.mozilla.org/fr/docs/Web/H
 </ol>
 ```
 
-- `<ul>` est une liste non ordonnée (non numérotée), `<ol>` une liste ordonnée (numérotée) ;
-- chaque entrée est un `<li>`, directement dans le `<ul>` ou le `<ol>`.
+Tu obtiens une liste à puces de trois lignes, puis une liste numérotée de 1 à 3.
 
 On peut imbriquer une liste dans un `<li>` :
 
@@ -112,6 +164,8 @@ On peut imbriquer une liste dans un `<li>` :
 </ul>
 ```
 
+Tu obtiens une liste de deux entrées. La première contient une sous-liste, décalée vers la droite avec ses propres puces.
+
 Référence : [élément `<ul>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/ul) et [élément `<ol>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/ol).
 
 ---
@@ -120,7 +174,7 @@ Référence : [élément `<ul>`](https://developer.mozilla.org/fr/docs/Web/HTML/
 
 Ces caractères ont un rôle dans le code HTML : les chevrons `<` et `>` servent aux balises et l'esperluette `&` sert à introduire une entité. Si tu les tapes tels quels dans ton texte, le navigateur les interprète comme du code au lieu de les afficher.
 
-Une entité (ou référence de caractère) est une suite de caractères qui représente un autre caractère : elle commence par `&` et finit par `;`. Le navigateur la remplace, à l'affichage, par le caractère qu'elle désigne. Pour afficher `<`, `>` et `&` dans le texte, on écrit donc leur entité :
+Une entité (ou référence de caractère) est une suite de caractères qui représente un autre caractère, elle commence par `&` et finit par `;`. Le navigateur la remplace, à l'affichage, par le caractère qu'elle désigne. Pour afficher `<`, `>` et `&` dans le texte, on écrit donc leur entité :
 
 | Pour afficher | Écris |
 |---|---|
@@ -131,6 +185,8 @@ Une entité (ou référence de caractère) est une suite de caractères qui repr
 ```html
 <p>Pour un paragraphe, on écrit &lt;p&gt; avant le texte.</p>
 ```
+
+Tu obtiens la phrase « Pour un paragraphe, on écrit <p> avant le texte. », avec `<p>` affiché tel quel dans le texte.
 
 > Remarque : les caractères accentués, le symbole € ou © n'ont pas besoin d'entité : tu peux les écrire directement, à condition que ta page déclare l'encodage UTF-8 (chapitre 01).
 

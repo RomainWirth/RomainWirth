@@ -38,11 +38,11 @@ Sans `action`, le formulaire recharge la page à l'envoi : c'est suffisant pour 
 ## Exercice 3 : ajouter des règles de validation
 
 ```html
-<label for="postal-code">Code postal</label>
+<label for="postal-code">Code postal (5 chiffres)</label>
 <input type="text" id="postal-code" name="postal-code" pattern="[0-9]{5}" required>
 ```
 
-`pattern="[0-9]{5}"` impose exactement cinq chiffres. On utilise `type="text"` plutôt que `number` : un code postal n'est pas un nombre (il peut commencer par zéro, et on n'additionne pas des codes postaux). On peut ajouter `inputmode="numeric"` pour un clavier numérique sur mobile.
+`pattern="[0-9]{5}"` impose exactement cinq chiffres. On utilise `type="text"` plutôt que `number` : un code postal n'est pas un nombre (il peut commencer par zéro, et on n'additionne pas des codes postaux).
 
 ---
 
@@ -54,7 +54,7 @@ Les problèmes :
 2. Le champ e-mail est de type `text` : il faut `type="email"` pour la vérification du format.
 3. Aucun champ n'a d'attribut `name` : les valeurs ne seraient pas envoyées. (Les boutons radio en ont un, mais pas les deux champs de texte.)
 
-Les boutons radio manquent aussi de `<label>` et d'un `<fieldset>` avec `<legend>`.
+Les boutons radio n'ont pas non plus de `<label>`, et ils gagneraient à être regroupés dans un `<fieldset>` avec `<legend>`.
 
 Version corrigée :
 
@@ -82,8 +82,10 @@ Version corrigée :
 
 ## Réponses aux questions d'auto-évaluation
 
-1. Le placeholder disparaît dès qu'on commence à taper, il est souvent peu contrasté, et il n'est pas toujours annoncé comme un libellé par les lecteurs d'écran. Un `label` reste visible et relié au champ.
+1. Le placeholder disparaît dès qu'on commence à taper, son texte est affiché avec un contraste plus faible que le texte saisi, et les lecteurs d'écran ne l'annoncent pas par défaut, alors qu'ils annoncent le label. Un `label` reste visible et relié au champ.
 2. Ils doivent partager le même attribut `name`.
 3. `name` est le nom sous lequel la valeur du champ est envoyée avec le formulaire. Un champ sans `name` n'est pas envoyé.
 4. Par exemple : `required` (le champ doit être rempli) et `minlength` (longueur minimale du texte). On peut aussi citer `min` et `max` (bornes d'un nombre) ou `pattern` (format imposé).
 5. Parce qu'elle peut être contournée : la vérification définitive des données doit être faite par le serveur.
+6. Avec `get`, les données sont ajoutées à l'URL après un `?` : cela convient à une demande qui récupère quelque chose, comme une recherche. Avec `post`, elles sont placées dans le corps de la requête : cela convient à l'envoi d'informations à traiter ou à enregistrer, en particulier des données sensibles. Aucun des deux ne chiffre les données : c'est HTTPS qui les protège pendant le transport.
+7. Quand les options sont nombreuses ou que la place manque : une liste déroulante n'affiche qu'une option tant qu'elle est fermée. Pour deux ou trois options, des boutons radio sont souvent plus pratiques, car tous les choix sont visibles d'un coup d'œil.

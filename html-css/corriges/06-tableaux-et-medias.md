@@ -40,32 +40,33 @@ Les noms de recettes sont des `th scope="row"` : ils sont les en-têtes de leur 
 
 ---
 
-## Exercice 2 : un historique de formation
+## Exercice 2 : un menu de la semaine
 
 ```html
 <table>
-  <caption>Parcours de formation</caption>
+  <caption>Menu de la semaine</caption>
   <thead>
     <tr>
-      <th scope="col">Année</th>
-      <th scope="col">Diplôme</th>
-      <th scope="col">Établissement</th>
+      <th scope="col">Jour</th>
+      <th scope="col">Déjeuner</th>
+      <th scope="col">Dîner</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>2021</td>
-      <td>Certification en développement web</td>
-      <td>Organisme de formation</td>
+      <th scope="row">Lundi</th>
+      <td>Salade de pâtes</td>
+      <td>Soupe de légumes</td>
     </tr>
     <tr>
-      <td colspan="3">Formation continue en cours</td>
+      <th scope="row">Dimanche</th>
+      <td colspan="2">Repas de famille</td>
     </tr>
   </tbody>
 </table>
 ```
 
-La dernière ligne contient une seule cellule qui couvre les trois colonnes. Si tu avais gardé trois cellules avec `colspan="3"` sur la première, le tableau serait mal formé.
+La dernière ligne contient un `th` suivi d'une seule cellule `td` qui couvre les deux colonnes restantes. Si tu avais gardé deux cellules `td` avec `colspan="2"` sur la première, le tableau serait mal formé.
 
 ---
 

@@ -9,7 +9,7 @@ Ce fichier contient les solutions des exercices du [chapitre 02](../02-texte-htm
 Exemple de solution (le contenu du `<body>`) :
 
 ```html
-<h1>Recettes simples</h1>
+<h1>Mes recettes préférées</h1>
 
 <h2>Crêpes</h2>
 

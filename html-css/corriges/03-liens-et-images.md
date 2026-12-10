@@ -57,16 +57,16 @@ La valeur de `href` (après le `#`) doit être identique à celle de l'attribut 
 
 ## Exercice 5 : réparer une image cassée
 
-Problèmes dans `<img src="Images/Tarte aux pommes.JPG">` :
+Problèmes dans `<img src="Images/Tarte aux pommes.JPG">`, alors que le fichier s'appelle `images/tarte-aux-pommes.jpg` :
 
-1. Le nom du dossier et l'extension ne respectent pas la casse du vrai fichier. Sur un serveur, `Images/` et `images/` sont deux dossiers différents, de même que `.JPG` et `.jpg`.
-2. Le nom du fichier contient des espaces : à éviter, car ils compliquent les chemins. On renomme le fichier en `tarte-aux-pommes.jpg`.
-3. Il manque l'attribut `alt`.
+1. Les majuscules et minuscules ne correspondent pas : `Images/`, `Tarte` et `.JPG` au lieu de `images/`, `tarte` et `.jpg`. Sur un serveur, `Images/` et `images/` sont deux dossiers différents, de même que `.JPG` et `.jpg`.
+2. Le nom écrit contient des espaces, alors que le vrai nom utilise des tirets. Les espaces sont à éviter dans les noms de fichiers, car ils compliquent les chemins : on utilise des tirets.
+3. Il manque l'attribut `alt`. Ce défaut n'empêche pas l'image de s'afficher, mais il la rend inaccessible aux personnes qui ne la voient pas.
 
 Version corrigée :
 
 ```html
-<img src="images/tarte-aux-pommes.jpg" alt="Une tarte aux pommes dorée, coupée en parts" width="800" height="600">
+<img src="images/tarte-aux-pommes.jpg" alt="Une tarte aux pommes dorée, coupée en parts">
 ```
 
 ---

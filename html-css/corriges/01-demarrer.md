@@ -10,20 +10,20 @@ Exemple de solution :
 
 ```html
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mes recettes</title>
+    <title>My first page</title>
   </head>
   <body>
-    <h1>Bienvenue dans ma cuisine</h1>
-    <p>Ici, je note mes recettes préférées.</p>
+    <h1>Welcome to my page</h1>
+    <p>I am learning HTML.</p>
   </body>
 </html>
 ```
 
-Seuls le contenu de `<title>`, du `<h1>` et du `<p>` changent. La structure reste la même.
+Seuls le contenu de `<title>` et du `<h1>` changent, et un `<p>` est ajouté dans le `<body>`. La structure reste la même. Si tu écris ton texte en français, pense à passer `lang="en"` à `lang="fr"` (tu le feras au chapitre 02).
 
 ---
 
@@ -74,4 +74,5 @@ La réponse dépend du site. Par exemple, pour le titre principal d'une page : b
 2. Il indique l'encodage des caractères du fichier, ce qui permet d'afficher correctement les accents et autres caractères spéciaux.
 3. Un attribut est une information ajoutée à une balise ouvrante, sous la forme `nom="valeur"`. Exemple : `href="contact.html"` sur un `<a>`.
 4. Parce que l'inspecteur modifie la copie de la page que le navigateur affiche, pas ton fichier. En rechargeant, le navigateur relit le fichier d'origine.
-5. C'est la convention : un serveur web renvoie par défaut ce fichier quand on demande un dossier, donc c'est la page d'accueil du site.
+5. C'est la convention : `index.html` est le nom habituel de la page d'accueil d'un site.
+6. Le client (ton navigateur) demande la page à un serveur. Le serveur, qui stocke les fichiers du site, les envoie en réponse. Le navigateur les interprète et affiche la page.

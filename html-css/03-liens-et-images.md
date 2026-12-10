@@ -18,7 +18,14 @@ Prérequis : chapitres 01 et 02
 
 Un site web est rarement une page isolée : on passe d'une page à l'autre, vers un autre site, ou vers une section de la même page. Un site de plusieurs pages permet de traiter un sujet par page, ce qui est généralement un avantage pour le référencement. Pour construire la navigation de ton site de recettes, tu vas relier plusieurs pages entre elles.
 
-Prépare ton projet : dans `recipes/`, crée un dossier `images/` et une seconde page `contact.html` (copie le squelette de `index.html` et change le titre et le contenu).
+Prépare ton projet : dans `recipes/`, crée un dossier `images/` et une seconde page `contact.html` (copie le squelette de `index.html` et change le titre et le contenu). Ton dossier de projet doit ressembler à ceci :
+
+```text
+recipes/
+  index.html
+  contact.html
+  images/
+```
 
 ---
 
@@ -32,6 +39,12 @@ Un lien se crée avec l'élément `<a>` (comme « ancre »). L'attribut `href` d
 
 ### Trois types de destinations
 
+Pour naviguer vers une page, l'attribut `href` accepte trois types de destinations :
+
+- un autre site, avec son adresse complète ;
+- une autre page de ton site, avec un chemin relatif (voir la section 3) ;
+- une section de la même page, avec `#` suivi de l'identifiant d'un élément.
+
 ```html
 <!-- Un autre site : adresse complète -->
 <a href="https://developer.mozilla.org/fr/">Documentation MDN</a>
@@ -43,37 +56,66 @@ Un lien se crée avec l'élément `<a>` (comme « ancre »). L'attribut `href` d
 <a href="#ingredients">Aller aux ingrédients</a>
 ```
 
-Pour que le lien `#ingredients` fonctionne, un élément de la page doit porter cet identifiant :
+Pour renvoyer vers une section de la page, il faut pouvoir la désigner. L'attribut `id` sert à cela : il donne à un élément un identifiant, c'est-à-dire un nom qui lui est propre. Cette valeur doit être unique dans la page et ne contenir aucun espace. Le lien `#ingredients` mène à l'élément dont l'`id` vaut `ingredients`, et le navigateur fait défiler la page jusqu'à lui.
+
+Voici l'élément ciblé par le lien ci-dessus :
 
 ```html
 <h3 id="ingredients">Ingrédients</h3>
 ```
 
+> Remarque : `href="#top"` ramène en haut de la page. Si un élément de la page porte déjà `id="top"`, le lien mène à cet élément.
+
 ### Ouvrir dans un nouvel onglet
+
+Sur certains sites, un clic sur un lien ouvre la page dans un nouvel onglet du navigateur, au lieu de remplacer la page actuelle. Ce n'est pas un hasard : c'est un choix du développeur du site, qui a ajouté un attribut `target` au lien. Ce qui ressemble à un bouton est d'ailleurs parfois un lien mis en forme avec du CSS.
+
+`target="_blank"` ouvre le lien dans un nouvel onglet. On y ajoute `rel="noopener"` pour des raisons de sécurité : les navigateurs récents l'appliquent déjà par défaut, mais l'attribut protège aussi les plus anciens.
 
 ```html
 <a href="https://github.com" target="_blank" rel="noopener">Mon GitHub (s'ouvre dans un nouvel onglet)</a>
 ```
 
-`target="_blank"` ouvre le lien dans un nouvel onglet. On y ajoute `rel="noopener"` pour des raisons de sécurité : les navigateurs récents l'appliquent déjà par défaut, mais l'attribut protège aussi les plus anciens.
-
-À utiliser avec modération : un nouvel onglet peut désorienter, notamment les personnes qui utilisent un lecteur d'écran. Réserve-le au cas où quitter la page ferait perdre quelque chose à l'utilisateur (un formulaire à moitié rempli, par exemple), et préviens dans le texte du lien : « Mon GitHub (s'ouvre dans un nouvel onglet) ».
+À utiliser avec modération : un nouvel onglet peut désorienter, notamment les personnes qui utilisent un lecteur d'écran. Réserve-le aux cas où quitter la page ferait perdre quelque chose à l'utilisateur (un formulaire à moitié rempli, par exemple), et prévenir dans le texte du lien : « Mon GitHub (s'ouvre dans un nouvel onglet) ».
 
 ### Écrire un texte de lien explicite
 
-Un lecteur d'écran peut lister tous les liens d'une page, hors contexte. Le texte doit donc se comprendre seul.
+Le texte d'un lien, c'est-à-dire le contenu de l'élément `<a>`, doit dire où il mène. C'est utile à tous les visiteurs :
+
+- ceux qui parcourent la page repèrent les liens du regard : un texte qui décrit la destination les aide à trouver ce qu'ils cherchent ;
+- certains visiteurs utilisent un lecteur d'écran, un logiciel qui lit à voix haute le contenu de la page, notamment les personnes aveugles ou malvoyantes. Il peut lister tous les liens d'une page, sans leur contexte : le texte doit donc se comprendre seul ;
+- les moteurs de recherche utilisent aussi le texte des liens pour comprendre la page visée.
+
+Rendre un site utilisable par tous s'appelle l'accessibilité : tu y reviendras au chapitre 13.
+
+Par exemple :
 
 - À éviter : « cliquez ici », « en savoir plus ».
 - À préférer : « Lire la recette des crêpes », « Contacter l'auteur ».
 
-### Autres liens utiles
+### Aller plus loin avec `href` : lien vers une action
+
+Jusqu'ici, `href` menait vers une page web ou vers une section de la page. Il peut aussi déclencher une action sur l'appareil du visiteur : écrire un e-mail, passer un appel, envoyer un message texte. Le début de la valeur de `href`, qu'on appelle le schéma, indique au navigateur ce qu'il doit faire du lien. Avec `https://`, il ouvre une page web. D'autres schémas déclenchent une action :
+
+| Schéma | Usage | Exemple de valeur |
+|---|---|---|
+| `mailto:` | adresse e-mail, ouvre le logiciel de messagerie de l'utilisateur | `mailto:contact@example.com` |
+| `tel:` | numéro de téléphone | `tel:+33100000000` |
+| `sms:` | message texte (SMS) | `sms:+33100000000` |
 
 ```html
 <a href="mailto:contact@example.com">Écrire un e-mail</a>
 <a href="tel:+33100000000">Appeler</a>
+<a href="sms:+33100000000">Envoyer un SMS</a>
 ```
 
-Références : [Création d'hyperliens](https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Structuring_content/Creating_links) et [élément `<a>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/a).
+Tu obtiens trois liens. Le clic déclenche l'action associée, mais le résultat dépend de l'appareil.
+
+> Remarque : le comportement de ces liens dépend de l'appareil et de sa configuration, et un navigateur peut ne pas gérer certains schémas. Par exemple, pour `tel:`, un mobile compose le numéro, tandis qu'un ordinateur ouvre une application d'appels ou propose d'ajouter le numéro aux contacts. Teste toujours ces liens sur plusieurs appareils.
+
+> Remarque : n'utilise pas `href="#"` ou `href="javascript:..."` pour faire un bouton. Un lien sert à aller vers une adresse valide. Pour déclencher une action sur la page, on utilise l'élément `<button>` (chapitre 05).
+
+Références : [Création d'hyperliens](https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Structuring_content/Creating_links), [élément `<a>`](https://developer.mozilla.org/fr/docs/Web/HTML/Element/a) et [attribut global `id`](https://developer.mozilla.org/fr/docs/Web/HTML/Global_attributes/id).
 
 ---
 
@@ -109,15 +151,15 @@ recipes/
 
 ## 4. Les images
 
+L'élément `<img>` permet d'insérer une image dans la page. C'est un élément vide : il n'a ni contenu ni balise fermante. Il s'utilise avec quatre attributs, dont deux sont indispensables :
+
+- `src` (indispensable) : le chemin du fichier image ;
+- `alt` (indispensable) : le texte alternatif ;
+- `width` et `height` (recommandés) : les dimensions en pixels. Elles permettent au navigateur de réserver la place avant le chargement, pour que la page ne saute pas.
+
 ```html
 <img src="images/pancakes.jpg" alt="Une pile de crêpes dorées servie avec du sucre" width="800" height="600">
 ```
-
-`<img>` est un élément vide. Ses attributs :
-
-- `src` : le chemin du fichier image ;
-- `alt` : le texte alternatif, obligatoire ;
-- `width` et `height` : les dimensions en pixels. Elles permettent au navigateur de réserver la place avant le chargement, pour que la page ne saute pas.
 
 ### Écrire un bon texte alternatif
 
@@ -131,6 +173,8 @@ N'écris pas « image de » ni « photo de » : le lecteur d'écran annonce déj
 
 ### Légender une image
 
+Pour associer une légende à une image, on les regroupe dans un élément `<figure>` et on écrit la légende dans un `<figcaption>`.
+
 ```html
 <figure>
   <img src="images/pancakes.jpg" alt="Une pile de crêpes dorées" width="800" height="600">
@@ -140,12 +184,18 @@ N'écris pas « image de » ni « photo de » : le lecteur d'écran annonce déj
 
 ### Choisir un format
 
+Une image est enregistrée dans un fichier dont le format (JPEG, PNG, SVG, WebP…) se reconnaît à l'extension (`.jpg`, `.png`, `.svg`, `.webp`). Le format détermine la façon dont l'image est stockée : son poids, sa qualité, et la possibilité d'avoir des zones transparentes.
+
+Il en existe deux grandes familles. Les formats matriciels (JPEG, PNG, WebP) décrivent l'image par des pixels. Le SVG, lui, est un format vectoriel : il décrit l'image par des commandes de dessin, et reste net à toutes les tailles.
+
+Pour réduire le poids, les formats compressent l'image. Le JPEG la compresse avec perte, c'est-à-dire en supprimant une partie de l'information : cela convient aux photos, mais peut dégrader les graphiques et les captures d'écran. Le PNG la compresse sans perte.
+
 | Format | À utiliser pour |
 |---|---|
 | JPEG | photos |
 | PNG | images avec transparence, captures d'écran |
 | SVG | logos et icônes vectoriels (net à toutes les tailles) |
-| WebP | bon compromis qualité et poids, pris en charge par les navigateurs actuels |
+| WebP | photos et images avec transparence ; fichiers en général plus légers que le JPEG et le PNG |
 
 Une image trop lourde ralentit la page. Réduis les dimensions avant de l'ajouter : une photo de 4000 pixels de large est inutile pour un affichage de 800 pixels.
 
@@ -175,7 +225,7 @@ Critère : un clic sur chaque lien amène la page à la bonne section.
 
 ### Exercice 3 : écrire les chemins
 
-Avec l'arborescence du paragraphe 3, écris : (a) l'attribut `src` d'une image `logo.svg` rangée dans `images/`, utilisée depuis `index.html` ; (b) le même `src`, mais utilisé depuis `pages/about.html` ; (c) le lien depuis `pages/about.html` vers `contact.html`.
+Avec l'arborescence de la section 3, écris : (a) l'attribut `src` d'une image `logo.svg` rangée dans `images/`, utilisée depuis `index.html` ; (b) le même `src`, mais utilisé depuis `pages/about.html` ; (c) le lien depuis `pages/about.html` vers `contact.html`.
 
 Critère : trois chemins exacts.
 
@@ -187,13 +237,13 @@ Critère : un texte descriptif pour (a), `alt=""` pour (b), un texte décrivant 
 
 ### Exercice 5 : réparer une image cassée
 
-Cette image ne s'affiche pas alors que le fichier existe bien dans `images/`. Trouve les deux causes possibles.
+Cette image ne s'affiche pas, alors que le fichier existe bien : il est rangé dans le dossier `images/` et s'appelle `tarte-aux-pommes.jpg`. Trouve les deux causes qui l'empêchent de s'afficher, et un défaut d'accessibilité.
 
 ```html
 <img src="Images/Tarte aux pommes.JPG">
 ```
 
-Critère : tu as identifié les problèmes de casse, d'espaces, et l'absence de `alt`.
+Critère : tu as identifié le problème de casse (majuscules et minuscules), le problème d'espaces, et l'absence de `alt`.
 
 ---
 

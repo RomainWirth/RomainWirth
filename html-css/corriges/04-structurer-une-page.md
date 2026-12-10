@@ -10,7 +10,7 @@ Exemple de solution (le contenu du `<body>`) :
 
 ```html
 <header>
-  <h1>Recettes simples</h1>
+  <h1>Mes recettes préférées</h1>
   <nav>
     <a href="index.html">Accueil</a>
     <a href="contact.html">Contact</a>
@@ -30,7 +30,7 @@ Exemple de solution (le contenu du `<body>`) :
 </main>
 
 <footer>
-  <p>© 2026 Recettes simples</p>
+  <p>© 2026 Mes recettes préférées</p>
 </footer>
 ```
 
@@ -42,7 +42,7 @@ Exemple de solution (le contenu du `<body>`) :
 - (b) `article` : la recette garde son sens si on l'isole.
 - (c) `aside` : c'est un contenu secondaire, lié à la recette sans en faire partie.
 - (d) `span` : il n'existe pas de balise sémantique pour « un mot en rouge ». Le `span` permet de lui donner une classe pour le styliser, sans rien changer au sens.
-- (e) `div` : regrouper des cartes pour la mise en page n'a pas de sens propre, aucune balise sémantique ne s'applique.
+- (e) `div` : regrouper trois blocs de contenu pour la mise en page n'a pas de sens propre, aucune balise sémantique ne s'applique.
 
 ---
 
@@ -57,7 +57,7 @@ Exemple de solution (le contenu du `<body>`) :
 
 ```html
 <header>
-  <h1>Recettes simples</h1>
+  <h1>Mes recettes préférées</h1>
   <nav>
     <a href="index.html">Accueil</a>
     <a href="contact.html">Contact</a>
@@ -70,7 +70,7 @@ Exemple de solution (le contenu du `<body>`) :
   </article>
 </main>
 <footer>
-  <p>© 2026 Recettes simples</p>
+  <p>© 2026 Mes recettes préférées</p>
 </footer>
 ```
 
