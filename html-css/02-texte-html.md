@@ -263,8 +263,4 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 
 ---
 
-## Dans les kits
-
-Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-01.md) (jour 1) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-01.md) (jour 1).
-
 Chapitre suivant : 03, les liens et les images.

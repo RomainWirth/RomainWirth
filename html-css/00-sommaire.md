@@ -32,44 +32,28 @@ Les solutions des exercices et les réponses aux questions sont dans le dossier 
 | Chapitre | Contenu | Durée |
 |---|---|---|
 | [07. CSS : premiers pas](./07-css-premiers-pas.md) | lier une feuille de style, sélecteurs, couleurs, texte, variables | 60 min |
-| [08. Cascade et héritage](./08-cascade-et-heritage.md) | héritage, spécificité, pseudo-classes, débogage | 55 min |
-| [09. Le box model](./09-box-model.md) | padding, bordure, marge, `box-sizing`, centrage | 55 min |
-| [10. Flexbox](./10-flexbox.md) | mise en page sur une dimension | 60 min |
-| [11. CSS Grid](./11-css-grid.md) | mise en page sur deux dimensions | 60 min |
-| [12. Le responsive](./12-responsive.md) | viewport, media queries, mobile first | 50 min |
+| [08. Le box model](./08-box-model.md) | padding, bordure, marge, `box-sizing`, centrage | 55 min |
+| [09. Les propriétés CSS courantes](./09-proprietes-css-courantes.md) | apparence (texte, fonds, listes, curseur), affichage et position | 60 min |
+| [10. Cascade et héritage](./10-cascade-et-heritage.md) | héritage, spécificité, pseudo-classes, pseudo-éléments, débogage | 90 min |
+| [11. Flexbox](./11-flexbox.md) | mise en page sur une dimension, en-tête et galerie | 90 min |
+| [12. CSS Grid](./12-css-grid.md) | mise en page sur deux dimensions, galerie et sommaire | 75 min |
+| [13. Le responsive](./13-responsive.md) | viewport, media queries, mobile first | 75 min |
 
 ### Partie 3 : finaliser
 
 | Chapitre | Contenu | Durée |
 |---|---|---|
-| [13. Qualité et mise en ligne](./13-qualite-et-mise-en-ligne.md) | accessibilité, validation, GitHub Pages, checklist | 60 min |
+| [16. Qualité et mise en ligne](./16-qualite-et-mise-en-ligne.md) | accessibilité, validation, GitHub Pages, checklist | 60 min |
 
 Les durées sont indicatives, exercices compris.
-
-## Lien avec les kits
-
-Le cours explique les notions. Les kits les mettent en pratique en construisant le même projet, Ma Vitrine : un site d'une page avec en-tête, présentation, galerie de projets, formulaire de contact et pied de page.
-
-| Chapitre | Kit 5 jours | Kit 3 jours |
-|---|---|---|
-| 01, 02 | [jour 1](./kit-apprenants/html-css-5j/jour-01.md) | [jour 1](./kit-apprenants/html-css-3j/jour-01.md) |
-| 03, 04, 05 | [jour 2](./kit-apprenants/html-css-5j/jour-02.md) | [jour 1](./kit-apprenants/html-css-3j/jour-01.md) |
-| 06 | complémentaire, non utilisé | complémentaire, non utilisé |
-| 07, 08 | [jour 3](./kit-apprenants/html-css-5j/jour-03.md) | [jour 2](./kit-apprenants/html-css-3j/jour-02.md) |
-| 09 | [jour 4](./kit-apprenants/html-css-5j/jour-04.md) | [jour 2](./kit-apprenants/html-css-3j/jour-02.md) |
-| 10 | [jour 4](./kit-apprenants/html-css-5j/jour-04.md) | [jour 3](./kit-apprenants/html-css-3j/jour-03.md) |
-| 11 | bonus du jour 4 | bonus du jour 3 |
-| 12, 13 | [jour 5](./kit-apprenants/html-css-5j/jour-05.md) | [jour 3](./kit-apprenants/html-css-3j/jour-03.md) |
-
-Tu peux suivre le cours seul, ou lire un chapitre avant la journée de kit correspondante.
 
 ## S'entraîner en jouant
 
 Trois jeux gratuits complètent les chapitres CSS :
 
 - [CSS Diner](https://flukeout.github.io/) (en anglais) : les sélecteurs, chapitre 07 ;
-- [Flexbox Froggy](https://flexboxfroggy.com/#fr) (en français) : Flexbox, chapitre 10 ;
-- [Grid Garden](https://cssgridgarden.com/#fr) (en français) : CSS Grid, chapitre 11.
+- [Flexbox Froggy](https://flexboxfroggy.com/#fr) (en français) : Flexbox, chapitre 11 ;
+- [Grid Garden](https://cssgridgarden.com/#fr) (en français) : CSS Grid, chapitre 12.
 
 Pour aller plus loin sur Flexbox, [Flexbox Zombies](https://mastery.games/flexboxzombies/) (en anglais, avec création de compte). Froggy et Grid Garden affichent de la publicité pour rester gratuits. Les conditions d'accès de ces sites peuvent changer : vérifie-les avant de t'y engager.
 

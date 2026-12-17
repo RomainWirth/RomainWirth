@@ -18,7 +18,7 @@ Exemple de solution (le contenu du `<body>`) :
 </header>
 
 <main>
-  <article id="pancakes">
+  <article id="crepes">
     <h2>Crêpes</h2>
     <p>Une pâte souple, prête en dix minutes.</p>
   </article>

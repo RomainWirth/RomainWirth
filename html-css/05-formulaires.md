@@ -82,10 +82,10 @@ Avec `get`, les données saisies sont ajoutées à la fin de l'URL, après un `?
 </form>
 ```
 
-Si le visiteur tape « pancakes » et valide, le navigateur demande cette URL :
+Si le visiteur tape « crepes » et valide, le navigateur demande cette URL :
 
 ```
-/search?q=pancakes
+/search?q=crepes
 ```
 
 Tu y retrouves :
@@ -93,9 +93,9 @@ Tu y retrouves :
 - `/search` : le chemin, repris de l'attribut `action` ;
 - `?` : le début des paramètres ;
 - `q` : le nom du paramètre, repris de l'attribut `name` du champ ;
-- `pancakes` : la valeur saisie par le visiteur.
+- `crepes` : la valeur saisie par le visiteur.
 
-Avec plusieurs champs, les paramètres s'enchaînent avec `&`, par exemple `/search?q=pancakes&niveau=facile`. Le serveur lit ces paramètres et s'en sert pour préparer sa réponse. C'est aussi pourquoi un champ sans `name` n'est pas envoyé : il n'aurait pas de nom de paramètre.
+Avec plusieurs champs, les paramètres s'enchaînent avec `&`, par exemple `/search?q=crepes&niveau=facile`. Le serveur lit ces paramètres et s'en sert pour préparer sa réponse. C'est aussi pourquoi un champ sans `name` n'est pas envoyé : il n'aurait pas de nom de paramètre.
 
 Pour choisir : `get` convient à une demande qui récupère quelque chose, comme une recherche. `post` convient quand le formulaire envoie des informations à traiter ou à enregistrer, en particulier des données sensibles comme un mot de passe : avec `get`, elles s'afficheraient dans la barre d'adresse. `post` ne chiffre rien pour autant : c'est le protocole HTTPS qui protège les données pendant leur transport.
 
@@ -140,7 +140,7 @@ Il existe une seconde façon de relier un libellé à son champ : placer le cham
 <label>Nom <input type="text" name="name"></label>
 ```
 
-Cette écriture est plus courte et évite d'avoir à choisir un `id` unique. Mais l'association explicite reste recommandée : elle est mieux prise en charge par les outils externes et les technologies d'assistance (comme les lecteurs d'écran), et elle sépare le label et le champ en deux éléments voisins, plus faciles à disposer avec flexbox ou grid (chapitres 10 et 11). Dans ce cours, on utilise `for` et `id`.
+Cette écriture est plus courte et évite d'avoir à choisir un `id` unique. Mais l'association explicite reste recommandée : elle est mieux prise en charge par les outils externes et les technologies d'assistance (comme les lecteurs d'écran), et elle sépare le label et le champ en deux éléments voisins, plus faciles à disposer avec flexbox ou grid (chapitres 11 et 12). Dans ce cours, on utilise `for` et `id`.
 
 Pour un texte sur plusieurs lignes, on utilise `<textarea>`. L'attribut `rows` indique le nombre de lignes visibles. Contrairement à `<input>`, qui est un élément vide (chapitre 01), `<textarea>` a une balise fermante :
 
@@ -369,9 +369,5 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 7. Quand préférer une liste déroulante à des boutons radio ?
 
 ---
-
-## Dans les kits
-
-Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-02.md) (jour 2) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-01.md) (jour 1).
 
 Chapitre suivant : 06, tableaux et médias.

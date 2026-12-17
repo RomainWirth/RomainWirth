@@ -53,7 +53,7 @@ Voici une page de recettes découpée avec ces balises :
   </header>
 
   <main>
-    <article id="pancakes">
+    <article id="crepes">
       <h2>Crêpes</h2>
       <p>Une pâte souple, prête en dix minutes.</p>
     </article>
@@ -106,11 +106,11 @@ Deux attributs permettent d'identifier des éléments, par exemple pour les styl
 
 | Attribut | Unicité | Usage |
 |---|---|---|
-| `id` | unique dans la page | cible précise : ancre de navigation (`#pancakes`), script |
+| `id` | unique dans la page | cible précise : ancre de navigation (`#crepes`), script |
 | `class` | réutilisable sur autant d'éléments que voulu | regrouper des éléments pour les styliser ensemble |
 
 ```html
-<article id="pancakes" class="card">...</article>
+<article id="crepes" class="card">...</article>
 <article id="waffles" class="card featured">...</article>
 ```
 
@@ -147,7 +147,7 @@ Tu obtiens deux paragraphes, l'un sous l'autre. Dans le premier, le mot « impor
 
 Cette distinction détermine comment les éléments se placent les uns par rapport aux autres : c'est la base de la mise en page. Elle t'aide aussi à choisir : un bloc pour structurer, un élément en ligne pour marquer un morceau de texte.
 
-Ce comportement n'est pas figé : c'est le CSS qui le décide, et la propriété `display` permet de le modifier (chapitres 09 et 10).
+Ce comportement n'est pas figé : c'est le CSS qui le décide, et la propriété `display` permet de le modifier (chapitres 08 et 11).
 
 Essaie : dans le `<body>`, place l'un après l'autre un `<span>` et une `<div>` contenant chacun un texte, puis inspecte-les avec les outils de développement (chapitre 01). La `div` prend toute la ligne, le `span` s'arrête à la fin de son texte.
 
@@ -231,9 +231,5 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 5. Un `<span>` se comporte-t-il comme un bloc ou comme un élément en ligne ?
 
 ---
-
-## Dans les kits
-
-Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-02.md) (jour 2) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-01.md) (jour 1).
 
 Chapitre suivant : 05, les formulaires.

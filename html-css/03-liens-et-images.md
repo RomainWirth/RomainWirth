@@ -25,7 +25,10 @@ recipes/
   index.html
   contact.html
   images/
+    crepes.jpg
 ```
+
+L'image `crepes.jpg` utilisée dans ce chapitre est fournie avec le cours : [télécharge-la ici](./ressources/crepes.jpg) et range-la dans le dossier `images/`.
 
 ---
 
@@ -86,7 +89,7 @@ Le texte d'un lien, c'est-à-dire le contenu de l'élément `<a>`, doit dire où
 - certains visiteurs utilisent un lecteur d'écran, un logiciel qui lit à voix haute le contenu de la page, notamment les personnes aveugles ou malvoyantes. Il peut lister tous les liens d'une page, sans leur contexte : le texte doit donc se comprendre seul ;
 - les moteurs de recherche utilisent aussi le texte des liens pour comprendre la page visée.
 
-Rendre un site utilisable par tous s'appelle l'accessibilité : tu y reviendras au chapitre 13.
+Rendre un site utilisable par tous s'appelle l'accessibilité : tu y reviendras au chapitre 16.
 
 Par exemple :
 
@@ -128,7 +131,7 @@ recipes/
   index.html
   contact.html
   images/
-    pancakes.jpg
+    crepes.jpg
   pages/
     about.html
 ```
@@ -136,10 +139,10 @@ recipes/
 | Depuis | Vers | Chemin à écrire |
 |---|---|---|
 | `index.html` | `contact.html` (même dossier) | `contact.html` |
-| `index.html` | `pancakes.jpg` (sous-dossier) | `images/pancakes.jpg` |
+| `index.html` | `crepes.jpg` (sous-dossier) | `images/crepes.jpg` |
 | `index.html` | `about.html` (sous-dossier) | `pages/about.html` |
 | `pages/about.html` | `index.html` (dossier parent) | `../index.html` |
-| `pages/about.html` | `pancakes.jpg` | `../images/pancakes.jpg` |
+| `pages/about.html` | `crepes.jpg` | `../images/crepes.jpg` |
 
 - Un nom seul désigne un fichier du même dossier.
 - `dossier/fichier` descend dans un sous-dossier.
@@ -158,14 +161,14 @@ L'élément `<img>` permet d'insérer une image dans la page. C'est un élément
 - `width` et `height` (recommandés) : les dimensions en pixels. Elles permettent au navigateur de réserver la place avant le chargement, pour que la page ne saute pas.
 
 ```html
-<img src="images/pancakes.jpg" alt="Une pile de crêpes dorées servie avec du sucre" width="800" height="600">
+<img src="images/crepes.jpg" alt="Deux crêpes pliées en triangle et saupoudrées de sucre glace, sur une assiette bleue, avec des fraises et une feuille de menthe" width="800" height="600">
 ```
 
 ### Écrire un bon texte alternatif
 
 Le texte `alt` s'affiche si l'image ne charge pas, et il est lu par les lecteurs d'écran. Pose-toi la question : quelle information l'image apporte-t-elle ?
 
-- Image informative : décris ce qu'elle montre ou ce qu'elle apporte (« Une pile de crêpes dorées »).
+- Image informative : décris ce qu'elle montre ou ce qu'elle apporte (« Deux crêpes pliées et saupoudrées de sucre glace »).
 - Image décorative, qui n'apporte rien : écris `alt=""` (vide). Le lecteur d'écran l'ignore.
 - Image qui est un lien ou un bouton : décris l'action (« Retour à l'accueil »), pas l'image.
 
@@ -177,7 +180,7 @@ Pour associer une légende à une image, on les regroupe dans un élément `<fig
 
 ```html
 <figure>
-  <img src="images/pancakes.jpg" alt="Une pile de crêpes dorées" width="800" height="600">
+  <img src="images/crepes.jpg" alt="Deux crêpes pliées en triangle et saupoudrées de sucre glace, sur une assiette bleue, avec des fraises et une feuille de menthe" width="800" height="600">
   <figcaption>Crêpes prêtes à servir.</figcaption>
 </figure>
 ```
@@ -277,9 +280,5 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 5. Quel format choisis-tu pour un logo vectoriel ?
 
 ---
-
-## Dans les kits
-
-Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-02.md) (jour 2) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-01.md) (jour 1).
 
 Chapitre suivant : 04, structurer une page.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Le modèle de boîte CSS</title>
+  <desc id="d">Quatre rectangles emboîtés. De l'extérieur vers l'intérieur : la marge, la bordure, le padding, puis le contenu.</desc>
+  <rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+  <!-- margin -->
+  <rect x="20" y="20" width="600" height="340" fill="#f9cc9d" stroke="#b45309" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="40" y="52" font-size="20" font-weight="bold" fill="#5b2c02">margin</text>
+  <text x="40" y="74" font-size="14" fill="#5b2c02">espace extérieur, transparent</text>
+  <!-- border -->
+  <rect x="80" y="90" width="480" height="240" fill="#fddd9b" stroke="#3f3f46" stroke-width="2"/>
+  <text x="100" y="120" font-size="20" font-weight="bold" fill="#4a3b00">border</text>
+  <text x="100" y="140" font-size="14" fill="#4a3b00">le trait autour</text>
+  <!-- padding -->
+  <rect x="110" y="155" width="420" height="145" fill="#c3d08b" stroke="#3f3f46" stroke-width="1"/>
+  <text x="128" y="182" font-size="20" font-weight="bold" fill="#243300">padding</text>
+  <text x="128" y="201" font-size="14" fill="#243300">espace intérieur</text>
+  <!-- content -->
+  <rect x="200" y="210" width="240" height="70" fill="#8cb6c0" stroke="#3f3f46" stroke-width="1"/>
+  <text x="320" y="240" font-size="20" font-weight="bold" fill="#06303a" text-anchor="middle">content</text>
+  <text x="320" y="262" font-size="14" fill="#06303a" text-anchor="middle">le texte, l'image</text>
+</svg>

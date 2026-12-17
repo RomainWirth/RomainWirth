@@ -31,7 +31,7 @@ Dans ce chapitre, tu ajoutes à ta page de recettes un tableau des temps de pré
 
 Un tableau sert à présenter des données qui se lisent en lignes et en colonnes, avec des en-têtes. Il ne sert pas à disposer les éléments dans la page, ce qu'on appelle la mise en page.
 
-Autrefois, on construisait des pages entières avec des tableaux. Ce n'est plus du tout la bonne pratique : un tableau dit « ces données forment une grille avec des en-têtes ». L'utiliser pour disposer des blocs trompe les lecteurs d'écran et rend la page difficile à adapter aux petits écrans. Pour la mise en page, on utilise le CSS, avec Flexbox et Grid (notions vues aux chapitres 10 et 11).
+Autrefois, on construisait des pages entières avec des tableaux. Ce n'est plus du tout la bonne pratique : un tableau dit « ces données forment une grille avec des en-têtes ». L'utiliser pour disposer des blocs trompe les lecteurs d'écran et rend la page difficile à adapter aux petits écrans. Pour la mise en page, on utilise le CSS, avec Flexbox et Grid (notions vues aux chapitres 11 et 12).
 
 Règle simple : s'il y a des en-têtes de lignes ou de colonnes, c'est un tableau. Sinon, c'est une liste ou une mise en page.
 
@@ -180,11 +180,11 @@ L'élément `<video>` lit une vidéo dans la page. On le configure avec des attr
 - le texte à l'intérieur ne s'affiche que si le navigateur ne gère pas la balise.
 
 ```html
-<video controls width="640" poster="images/pancakes-poster.jpg">
-  <source src="videos/pancakes.webm" type="video/webm">
-  <source src="videos/pancakes.mp4" type="video/mp4">
-  <track kind="subtitles" src="videos/pancakes-fr.vtt" srclang="fr" label="Français">
-  <p>Ton navigateur ne lit pas cette vidéo. <a href="videos/pancakes.mp4">Télécharge-la</a>.</p>
+<video controls width="640" poster="images/crepes-poster.jpg">
+  <source src="videos/crepes.webm" type="video/webm">
+  <source src="videos/crepes.mp4" type="video/mp4">
+  <track kind="subtitles" src="videos/crepes-fr.vtt" srclang="fr" label="Français">
+  <p>Ton navigateur ne lit pas cette vidéo. <a href="videos/crepes.mp4">Télécharge-la</a>.</p>
 </video>
 ```
 
@@ -350,9 +350,5 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 5. Pourquoi une `iframe` doit-elle avoir un `title` ?
 
 ---
-
-## Dans les kits
-
-Ce chapitre est complémentaire : le projet Ma Vitrine des [kit 5 jours](./kit-apprenants/html-css-5j/README.md) et [kit 3 jours](./kit-apprenants/html-css-3j/README.md) n'utilise ni tableau ni vidéo. Il t'est utile pour d'autres sites (CV, page de présentation).
 
 Chapitre suivant : 07, CSS : premiers pas.

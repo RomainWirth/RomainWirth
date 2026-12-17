@@ -1,6 +1,6 @@
 # 01. Démarrer
 
-Durée estimée : 40 minutes
+Durée estimée : 45 minutes
 Prérequis : savoir créer un dossier et un fichier texte sur ton ordinateur
 
 ## Objectifs
@@ -25,7 +25,7 @@ Une page web est un fichier texte que le navigateur lit pour afficher un résult
 - le CSS décrit l'apparence (couleurs, tailles, mise en page) ;
 - le JavaScript décrit le comportement (ce n'est pas l'objet de ce cours).
 
-Ce cours commence par le HTML (chapitres 01 à 06), puis le CSS (chapitres 07 à 12) et la qualité du résultat (chapitre 13). Tout au long des chapitres 01 à 06, tu construis le HTML d'un petit site de recettes.
+Ce cours commence par le HTML (chapitres 01 à 06), puis le CSS (chapitres 07 à 13) et la qualité du résultat (chapitre 16). Tout au long des chapitres 01 à 06, tu construis le HTML d'un petit site de recettes.
 
 Référence : [Syntaxe de base du HTML](https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax). Pour consulter la norme elle-même, tu peux ouvrir le [HTML Standard](https://html.spec.whatwg.org/multipage/) (en anglais) : elle est très technique, la documentation de MDN est plus simple à lire.
 
@@ -42,8 +42,8 @@ Le HTML est un langage qui permet de structurer une page d'un site web. L'acrony
 
 - 1990 et 1991 : Tim Berners-Lee imagine l'hypertexte pour le web, puis en fait un langage de balisage, inspiré du SGML, un langage plus ancien.
 - 1995 : HTML 2.0, première version définie officiellement par l'IETF, un organisme qui standardise les protocoles d'Internet.
-- 1997 et 1999 : le W3C, fondé en 1994, publie HTML 3.2, puis HTML 4.0.
-- 2004 : le WHATWG est créé, après que le W3C a failli abandonner HTML au profit du XHTML.
+- 1997 et 1999 : le W3C (*World Wide Web Consortium*), une organisation internationale à but non lucratif, fondée en 1994 par Tim Berners-Lee, publie HTML 3.2, puis HTML 4.0. Elle développe des standards ouverts pour le Web, dont le CSS que tu verras à partir du chapitre 07.
+- 2004 : le WHATWG (*Web Hypertext Application Technology Working Group*) est créé par des personnes d'Apple, de la Mozilla Foundation et d'Opera, inquiètes de l'orientation prise par le W3C avec le XHTML et de son faible intérêt pour le HTML.
 - 2014 : le standard HTML5 est publié. Le « 5 » désigne surtout un ensemble de technologies modernes du web.
 - Aujourd'hui : le HTML évolue en continu, sans numéro de version. La référence s'appelle le HTML Living Standard.
 
@@ -89,7 +89,7 @@ Une URL peut aussi se terminer par un `#` suivi d'un identifiant (tu l'utilisera
 
 Retiens la répartition des rôles : le serveur stocke et envoie, le navigateur interprète et affiche. Ton code HTML sera donc lu par le navigateur de chaque visiteur.
 
-Pour l'instant, tu travailles sans serveur distant : ton navigateur ouvre directement les fichiers sur ton disque (section 4). Tu publieras ton site sur un vrai serveur au chapitre 13, et tu enverras des données à un serveur avec un formulaire au chapitre 05.
+Pour l'instant, tu travailles sans serveur distant : ton navigateur ouvre directement les fichiers sur ton disque (section 4). Tu publieras ton site sur un vrai serveur au chapitre 16, et tu enverras des données à un serveur avec un formulaire au chapitre 05.
 
 > À savoir : le « cloud » (le nuage) n'a rien de mystérieux. Il désigne des ressources informatiques (stockage, puissance de calcul, applications) hébergées sur des serveurs distants, que l'on utilise par internet, à la demande. Quand tu enregistres une photo « dans le cloud », ton fichier est stocké sur un serveur distant, et ton appareil le récupère quand tu en as besoin, comme ton navigateur récupère une page.
 
@@ -103,7 +103,7 @@ Il te faut deux outils : un navigateur et un éditeur de code.
 
 ### Le navigateur
 
-Le navigateur est le programme qui lit ton fichier HTML et l'interprète : il analyse les balises pour comprendre la structure de la page, puis affiche le résultat que voit l'internaute (texte, titres, images, liens). C'est lui qui transforme le code en page web. Tout navigateur récent convient : [Chrome](https://www.google.com/chrome/) et [Firefox](https://www.firefox.com/fr/) sont parmi les plus courants. Les outils de développement présentés à la fin du chapitre existent dans les deux.
+Le navigateur est le programme qui lit ton fichier HTML et l'interprète : il analyse les balises pour comprendre la structure de la page, puis affiche le résultat que voit l'internaute (texte, titres, images, liens). C'est lui qui transforme le code en page web. Tout navigateur récent convient pour commencer, mais installe-en au minimum deux : [Firefox](https://www.firefox.com/fr/) et [Chrome](https://www.google.com/chrome/). Un même site peut s'afficher un peu différemment d'un navigateur à l'autre, et on ne le remarque qu'en testant dans les deux. Dans ce cours, les captures d'écran viennent de Firefox. Les outils de développement présentés à la fin du chapitre existent dans les deux navigateurs : leur aspect et certains libellés diffèrent, mais on y trouve les mêmes fonctions.
 
 ### L'éditeur de code
 
@@ -215,7 +215,7 @@ Référence : [élément vide](https://developer.mozilla.org/fr/docs/Glossary/Vo
 | `<html lang="fr">` | élément racine ; `lang` donne la langue (utile aux lecteurs d'écran et aux moteurs de recherche) |
 | `<head>` | informations sur la page, non affichées dans la page |
 | `<meta charset="utf-8">` | encodage des caractères, indispensable pour afficher les accents |
-| `<meta name="viewport" ...>` | demande au mobile d'afficher la page à sa vraie largeur (voir le chapitre 12) |
+| `<meta name="viewport" ...>` | demande au mobile d'afficher la page à sa vraie largeur (voir le chapitre 13) |
 | `<title>` | titre de l'onglet et des résultats de recherche |
 | `<body>` | tout ce qui est affiché dans la page |
 
@@ -270,7 +270,7 @@ Fais cet essai :
 
 Ce que tu viens de modifier s'appelle le **DOM** (Document Object Model). Quand le navigateur lit ton fichier HTML, il construit en mémoire une représentation de la page sous forme d'arbre : chaque élément y est imbriqué dans son parent (`<html>` contient `<head>` et `<body>`, qui contiennent à leur tour d'autres éléments). Il s'appuie ensuite sur cet arbre pour afficher la page. Le panneau des éléments de l'inspecteur montre cet arbre, et non ton fichier : c'est pourquoi la modification disparaît au rechargement, puisque le navigateur relit alors ton fichier et reconstruit le DOM.
 
-Ces outils modifient seulement ce que le navigateur affiche, pas ton fichier. Tu les utiliseras sans cesse : pour comprendre la structure d'une page, tester un style, ou chercher une erreur (chapitres 07 à 13).
+Ces outils modifient seulement ce que le navigateur affiche, pas ton fichier. Tu les utiliseras sans cesse : pour comprendre la structure d'une page, tester un style, ou chercher une erreur (chapitres 07 à 16).
 
 Référence : [Qu'est-ce que sont les outils de développement ?](https://developer.mozilla.org/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools).
 
@@ -353,9 +353,5 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 6. Quels rôles jouent le client et le serveur quand tu ouvres une page web ?
 
 ---
-
-## Dans les kits
-
-Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-01.md) (jour 1) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-01.md) (jour 1).
 
 Chapitre suivant : 02, le texte en HTML (titres, paragraphes, listes).

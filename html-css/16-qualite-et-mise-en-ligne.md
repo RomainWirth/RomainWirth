@@ -1,7 +1,7 @@
-# 13. Qualité et mise en ligne
+# 16. Qualité et mise en ligne
 
 Durée estimée : 60 minutes
-Prérequis : chapitres 01 à 12
+Prérequis : chapitres 01 à 13
 
 ## Objectifs
 
@@ -48,7 +48,7 @@ Références : [Les contrastes de couleurs](https://developer.mozilla.org/fr/doc
 
 ### Navigation au clavier et focus
 
-Teste ta page sans souris : avec la touche Tab, tu dois pouvoir atteindre chaque lien et chaque champ, dans un ordre logique, et voir à tout moment l'élément qui a le focus. Ne supprime jamais l'indicateur de focus sans le remplacer (chapitre 08) :
+Teste ta page sans souris : avec la touche Tab, tu dois pouvoir atteindre chaque lien et chaque champ, dans un ordre logique, et voir à tout moment l'élément qui a le focus. Ne supprime jamais l'indicateur de focus sans le remplacer (chapitre 10) :
 
 ```css
 a:focus-visible,
@@ -86,13 +86,21 @@ Erreurs courantes :
 | `id` en double | deux éléments portent le même identifiant |
 | élément `div` non autorisé ici | imbrication invalide, par exemple un bloc dans un `<p>` |
 
-Pour le CSS, le navigateur ignore les erreurs en silence : un style qui ne s'applique pas est souvent une faute de frappe, que l'inspecteur signale par une déclaration barrée ou un avertissement (chapitre 08).
+Pour le CSS, le navigateur ignore les erreurs en silence : un style qui ne s'applique pas est souvent une faute de frappe, que l'inspecteur signale par une déclaration barrée ou un avertissement (chapitre 10).
 
 ---
 
 ## 4. Soigner son projet
 
 ### Organisation
+
+Un projet bien organisé suit quelques règles :
+
+- des noms de fichiers en minuscules, sans espace ni accent (chapitre 03) ;
+- une page d'accueil nommée `index.html` : c'est le fichier que le serveur affiche par défaut ;
+- un fichier `README.md` qui décrit le projet en quelques lignes.
+
+Voici un exemple d'arborescence :
 
 ```text
 my-showcase/
@@ -104,10 +112,6 @@ my-showcase/
     portrait.jpg
   README.md
 ```
-
-- des noms de fichiers en minuscules, sans espace ni accent (chapitre 03) ;
-- une page d'accueil nommée `index.html` : c'est le fichier que le serveur affiche par défaut ;
-- un fichier `README.md` qui décrit le projet en quelques lignes.
 
 ### Hygiène du code
 
@@ -159,7 +163,7 @@ Parcours cette liste pour chaque page :
 
 ## À toi de jouer
 
-Les solutions sont dans le fichier [corrigés du chapitre 13](./corriges/13-qualite-et-mise-en-ligne.md) : essaie d'abord sans.
+Les solutions sont dans le fichier [corrigés du chapitre 16](./corriges/16-qualite-et-mise-en-ligne.md) : essaie d'abord sans.
 
 ### Exercice 1 : l'audit au clavier
 
@@ -240,9 +244,5 @@ Questions pour t'auto-évaluer (réponses dans le fichier de corrigés) :
 5. Pourquoi une image peut-elle s'afficher chez toi mais pas en ligne ?
 
 ---
-
-## Dans les kits
-
-Ces notions sont appliquées au projet Ma Vitrine dans le [kit 5 jours](./kit-apprenants/html-css-5j/jour-05.md) (jour 5) et dans le [kit 3 jours](./kit-apprenants/html-css-3j/jour-03.md) (jour 3).
 
 Bravo : tu as terminé le cours. Retour au [sommaire](./00-sommaire.md).

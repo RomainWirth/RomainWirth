@@ -1,6 +1,6 @@
-# Corrigés du chapitre 13 : qualité et mise en ligne
+# Corrigés du chapitre 16 : qualité et mise en ligne
 
-Ce fichier contient les solutions des exercices du [chapitre 13](../13-qualite-et-mise-en-ligne.md). Essaie d'abord de les résoudre sans le consulter.
+Ce fichier contient les solutions des exercices du [chapitre 16](../16-qualite-et-mise-en-ligne.md). Essaie d'abord de les résoudre sans le consulter.
 
 ---
 
