@@ -1,6 +1,23 @@
 # Cours HTML et CSS : sommaire
 
-Ce cours t'apprend à construire une page web de zéro : le contenu avec HTML, la mise en forme et la mise en page avec CSS, puis la publication. Il est conçu pour être suivi dans l'ordre : chaque chapitre s'appuie sur les précédents.
+Ce cours t'apprend à construire une page web de zéro : le contenu avec HTML, la mise en forme et la mise en page avec CSS, puis la qualité du résultat (accessibilité, validation, performance). Il est conçu pour être suivi dans l'ordre : chaque chapitre s'appuie sur les précédents.
+
+## Ce que tu vas construire
+
+Au fil des chapitres, tu construis un petit site de recettes de cuisine, « Mes recettes préférées », composé de deux pages :
+
+- une page d'accueil, avec un titre, une navigation, un sommaire, la recette des crêpes (ingrédients, préparation, photo), des notes et un tableau des temps de préparation ;
+- une page de contact, avec un formulaire.
+
+Chaque partie du cours ajoute une couche à ce même site : la partie 1 en écrit le contenu en HTML, la partie 2 lui donne son apparence et sa mise en page en CSS (jusqu'à une page qui s'adapte aux petits écrans et qui s'anime), la partie 3 vérifie son accessibilité et sa qualité.
+
+## Ce dont tu as besoin
+
+Un ordinateur, un éditeur de code (Visual Studio Code, présenté au chapitre 01) et deux navigateurs, dont Chrome (le navigateur de référence du cours). Savoir créer un dossier et un fichier texte suffit : aucune connaissance en programmation n'est nécessaire.
+
+## Ce que le cours ne traite pas
+
+Le JavaScript, et la mise en ligne d'un site sur un serveur.
 
 ## Comment suivre un chapitre
 
@@ -38,12 +55,14 @@ Les solutions des exercices et les réponses aux questions sont dans le dossier 
 | [11. Flexbox](./11-flexbox.md) | mise en page sur une dimension, en-tête et galerie | 90 min |
 | [12. CSS Grid](./12-css-grid.md) | mise en page sur deux dimensions, galerie et sommaire | 75 min |
 | [13. Le responsive](./13-responsive.md) | viewport, media queries, mobile first | 75 min |
+| [14. Transitions et animations](./14-transitions-et-animations.md) | `transition`, `transform`, `@keyframes`, performance, `prefers-reduced-motion`, défilement | 95 min |
 
 ### Partie 3 : finaliser
 
 | Chapitre | Contenu | Durée |
 |---|---|---|
-| [16. Qualité et mise en ligne](./16-qualite-et-mise-en-ligne.md) | accessibilité, validation, GitHub Pages, checklist | 60 min |
+| [15. Accessibilité](./15-accessibilite.md) | WCAG, RGAA, couleur, contraste, clavier et focus, cibles, zoom, mouvement, audit, corrections | 160 min |
+| [16. Qualité](./16-qualite.md) | validation, projet soigné, performance, checklist | 75 min |
 
 Les durées sont indicatives, exercices compris.
 
